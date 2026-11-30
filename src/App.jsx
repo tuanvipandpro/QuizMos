@@ -644,7 +644,8 @@ export default function App() {
         onSignIn={openLogin}
       />
     );
-  else if (route.page === 'updates') screen = <QuizUpdatesPage onNavigate={go} />;
+  else if (route.page === 'updates')
+    screen = <QuizUpdatesPage onNavigate={go} entryId={route.params.get('entry')} />;
   else if (route.page === 'library')
     screen = (
       <QuizLibrary

@@ -1,8 +1,10 @@
 import { STUDY_ROADMAP_MESSAGES } from './studyRoadmapMessages.js';
 import { SPACED_REVISION_MESSAGES } from './spacedRevisionMessages.js';
 import { CERTIFICATION_OUTCOME_MESSAGES } from './certificationOutcomeMessages.js';
+import { QUESTION_REPORT_MESSAGES } from './questionReportMessages.js';
 
 export const vi = {
+  ...QUESTION_REPORT_MESSAGES,
   ...CERTIFICATION_OUTCOME_MESSAGES,
   ...SPACED_REVISION_MESSAGES,
   ...STUDY_ROADMAP_MESSAGES,

@@ -28,10 +28,12 @@ import { EXAM_REVIEW_FILTERS, matchesExamReviewFilter } from '../utils/examRevie
 import { scrollToTop } from '../utils/scroll';
 import { getExamFeedbackMode } from '../data/examModes';
 import { STUDY_NOTEBOOK_ENABLED } from '../config/studyNotebookConfig';
+import { QUESTION_REPORTS_ENABLED } from '../config/questionReportConfig';
 import { notebookSession } from '../utils/studyNotebookCapture.js';
 import { useNotebookCapture } from '../hooks/useNotebookCapture';
 import NotebookCaptureStatus from './NotebookCaptureStatus';
 import NotebookQuestionTools from './NotebookQuestionTools';
+import QuestionReportTool from './QuestionReportTool';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -251,14 +253,23 @@ export default function ExamMode({
                   })}
                 </Text>
               </div>
-              {session.submitted && (
+              {(session.submitted || (QUESTION_REPORTS_ENABLED && sourceQuiz)) && (
                 <div className="study-question-tools">
-                  <NotebookQuestionTools
-                    key={`${user?.uid || 'guest'}:${session.index}:${question.id}`}
+                  {session.submitted && (
+                    <NotebookQuestionTools
+                      key={`${user?.uid || 'guest'}:${session.index}:${question.id}`}
+                      quiz={sourceQuiz}
+                      question={question}
+                      notebook={notebook}
+                      onSignIn={onSignIn}
+                    />
+                  )}
+                  <QuestionReportTool
+                    user={user}
                     quiz={sourceQuiz}
                     question={question}
-                    notebook={notebook}
                     onSignIn={onSignIn}
+                    explanationsAllowed={session.submitted}
                   />
                 </div>
               )}
