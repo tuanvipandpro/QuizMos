@@ -30,6 +30,7 @@ import { secureId } from '../utils/secureId.js';
 import { useNotebookCapture } from '../hooks/useNotebookCapture';
 import NotebookCaptureStatus from './NotebookCaptureStatus';
 import NotebookQuestionTools from './NotebookQuestionTools';
+import QuestionReportTool from './QuestionReportTool';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -210,6 +211,13 @@ export default function PracticeMode({
               question={question}
               notebook={notebook}
               onSignIn={onSignIn}
+            />
+            <QuestionReportTool
+              user={user}
+              quiz={currentSource}
+              question={question}
+              onSignIn={onSignIn}
+              explanationsAllowed
             />
           </div>
           {!revision && !shortPractice && !isAuthenticated && (

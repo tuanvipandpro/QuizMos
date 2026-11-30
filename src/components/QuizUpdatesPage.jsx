@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Button, Card, Empty, Typography } from 'antd';
 import { ArrowLeftOutlined, ArrowRightOutlined } from '@ant-design/icons';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -11,8 +11,12 @@ import QuizUpdateKindBadge from './QuizUpdateKindBadge';
 const { Title, Paragraph } = Typography;
 const updates = validateQuizUpdates(quizUpdates, quizzes);
 
-export default function QuizUpdatesPage({ onNavigate }) {
+export default function QuizUpdatesPage({ onNavigate, entryId }) {
   const { language, t } = useLanguage();
+  const selected = useRef(null);
+  useEffect(() => {
+    selected.current?.focus();
+  }, [entryId]);
   const dateFormat = new Intl.DateTimeFormat(language === 'vi' ? 'vi-VN' : 'en-GB', {
     dateStyle: 'long',
     timeZone: 'UTC',
@@ -45,7 +49,11 @@ export default function QuizUpdatesPage({ onNavigate }) {
           {updates.map((entry) => {
             const bank = quizzes.find((quiz) => quiz.id === entry.bankId);
             return (
-              <li key={entry.id}>
+              <li
+                key={entry.id}
+                ref={entry.id === entryId ? selected : null}
+                tabIndex={entry.id === entryId ? -1 : undefined}
+              >
                 <Card className="quiz-update">
                   <div className="quiz-update-meta">
                     <QuizUpdateKindBadge kind={entry.kind} />

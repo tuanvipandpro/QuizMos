@@ -391,6 +391,92 @@ service cloud.firestore {
           && notebookQuotaTransition(request.resource.data.lastEntryKey);
       }
 
+      function questionReportOwner() {
+        return notebookOwner() && request.auth.token.email_verified == true;
+      }
+      function questionReportPath(id) {
+        return /databases/$(database)/documents/users/$(userId)/questionReports/$(id);
+      }
+      function questionReportQuotaPath() {
+        return /databases/$(database)/documents/users/$(userId)/questionReportState/intake;
+      }
+      function questionReportSafeText(value) {
+        return value is string
+          && !value.matches('(?is).*(-----BEGIN [A-Z ]*PRIVATE KEY-----|\\bBearer\\s+\\S+|\\bAIza[\\w-]{20,}|\\b(sk-|gh[pousr]_|github_pat_)[\\w-]{12,}).*')
+          && !value.matches('(?s).*[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F].*');
+      }
+      function questionReportCurrentCustom(s) {
+        let parts = s.quizId.split(':');
+        let slot = parts[1];
+        let stored = get(/databases/$(database)/documents/users/$(userId)/customQuizzes/$(slot)).data;
+        return stored.instanceId == parts[2] && stored.contentVersion == s.contentVersion;
+      }
+      function questionReportSource(s) {
+        let fields = ['kind','quizId','questionId','contentVersion','fingerprint'];
+        return s is map && s.keys().hasAll(fields) && s.keys().hasOnly(fields)
+          && historyHash(s.fingerprint)
+          && questionReportSafeText(s.questionId) && s.questionId.trim().size() > 0
+          && s.questionId.toUtf8().size() <= 240
+          && s.quizId is string
+          && ((s.kind == 'bank' && s.quizId.matches('[a-z0-9-]{1,120}') && s.contentVersion == null)
+            || (s.kind == 'tab-upload' && s.quizId == 'custom' && s.contentVersion == null)
+            || (s.kind == 'cloud-custom' && s.contentVersion is int && s.contentVersion > 0
+              && s.contentVersion <= 9007199254740991
+              && s.quizId.matches('cloud:slot-[123]:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}')
+              && questionReportCurrentCustom(s)));
+      }
+      function questionReportIdentity(p) {
+        let s = p.source;
+        return hashing.sha256('1|' + s.kind + '|'
+          + hashing.sha256(s.quizId).toHexString().lower() + '|'
+          + hashing.sha256(s.questionId).toHexString().lower() + '|' + string(s.contentVersion) + '|'
+          + s.fingerprint + '|' + p.category + '|' + p.explanationSource + '|' + p.reason).toHexString().lower();
+      }
+      function questionReportPayload(p, id) {
+        let fields = ['schemaVersion','source','category','explanationSource','reason'];
+        return p is map && p.keys().hasAll(fields) && p.keys().hasOnly(fields)
+          && p.schemaVersion == 1 && questionReportSource(p.source)
+          && p.category in ['question','answer','illustration','explanation']
+          && ((p.category == 'explanation' && p.explanationSource in ['included','app-ai','byok'])
+            || (p.category != 'explanation' && p.explanationSource == 'none'))
+          && questionReportSafeText(p.reason) && p.reason == p.reason.trim()
+          && p.reason.size() >= 10 && p.reason.size() <= 2000 && p.reason.toUtf8().size() <= 8000
+          && questionReportIdentity(p) == id;
+      }
+      function questionReportCreate(d, id) {
+        let quota = getAfter(questionReportQuotaPath()).data;
+        return d.keys().hasAll(['payload','review','createdAt'])
+          && d.keys().hasOnly(['payload','review','createdAt'])
+          && d.createdAt == request.time && questionReportPayload(d.payload, id)
+          && d.review == {'status':'submitted','reviewer':null,'note':null,'updateId':null}
+          && quota.lastReportId == id && quota.lastAt == request.time;
+      }
+      function questionReportQuotaWrite(d) {
+        let fields = ['times','lastReportId','lastAt'];
+        return d.keys().hasAll(fields) && d.keys().hasOnly(fields)
+          && d.lastAt == request.time && historyHash(d.lastReportId)
+          && !exists(questionReportPath(d.lastReportId))
+          && getAfter(questionReportPath(d.lastReportId)).data.createdAt == request.time;
+      }
+      function questionReportQuotaAdvance(d, old) {
+        return (old.times.size() < 4 && d.times == old.times.concat([old.lastAt]))
+          || (old.times.size() == 4 && old.times[0] + duration.value(24, 'h') <= request.time
+            && d.times == [old.times[1], old.times[2], old.times[3], old.lastAt]);
+      }
+      match /questionReports/{id} {
+        allow get: if questionReportOwner() && historyHash(id);
+        allow list: if questionReportOwner() && request.query.limit <= 20;
+        allow create: if questionReportOwner() && historyHash(id)
+          && questionReportCreate(request.resource.data, id);
+      }
+      match /questionReportState/intake {
+        allow get: if questionReportOwner();
+        allow create: if questionReportOwner() && questionReportQuotaWrite(request.resource.data)
+          && request.resource.data.times == [];
+        allow update: if questionReportOwner() && questionReportQuotaWrite(request.resource.data)
+          && questionReportQuotaAdvance(request.resource.data, resource.data);
+      }
+
       match /customQuizzes/{slotId} {
         function owner() {
           return request.auth != null && request.auth.uid == userId;

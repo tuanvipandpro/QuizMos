@@ -5,6 +5,7 @@ import {
   reportIdentity,
   reportReason,
   nextReportQuota,
+  prepareReportReview,
   validateReportReview,
   REPORT_WINDOW_MS,
 } from '../src/utils/questionReports.js';
@@ -57,12 +58,13 @@ test('reason preserves plain text but rejects oversized input, invalid Unicode a
   ])
     assert.throws(() => reportReason(input));
 });
-test('quota uses a rolling day without allowing arbitrary date buckets', () => {
-  let quota;
-  for (let i = 0; i < 5; i++) quota = nextReportQuota(quota, 100, 'a'.repeat(64));
-  assert.equal(quota.count, 5);
-  assert.throws(() => nextReportQuota(quota, 101, 'b'.repeat(64)), { code: 'REPORT_QUOTA' });
-  assert.equal(nextReportQuota(quota, 100 + REPORT_WINDOW_MS, 'b'.repeat(64)).count, 1);
+test('only one submission becomes available when the oldest timestamp expires', () => {
+  const times = [100, 200, 300, 400, 500];
+  assert.throws(() => nextReportQuota(times, 101), { code: 'REPORT_QUOTA' });
+  const now = 100 + REPORT_WINDOW_MS;
+  const remaining = nextReportQuota(times, now);
+  assert.deepEqual(remaining, [200, 300, 400, 500]);
+  assert.throws(() => nextReportQuota([...remaining, now], now + 1), { code: 'REPORT_QUOTA' });
 });
 test('bank resolutions require a matching reviewed update, not a generic build', () => {
   const review = {
@@ -71,7 +73,7 @@ test('bank resolutions require a matching reviewed update, not a generic build',
     note: 'Answer reviewed against primary source.',
     updateId: 'reviewed-update',
   };
-  assert.throws(() => validateReportReview(review, { kind: 'bank', quizId: 'aws-aip-c01' }), {
+  assert.throws(() => validateReportReview(review, { kind: 'bank', quizId: 'aws-aip-c01' }, []), {
     code: 'REPORT_REVIEW',
   });
   assert.equal(
@@ -80,4 +82,33 @@ test('bank resolutions require a matching reviewed update, not a generic build',
     ]),
     review
   );
+});
+
+test('a resolution requires ownership of a claimed review and a matching public update', () => {
+  const source = { kind: 'bank', quizId: 'aws-aip-c01' };
+  const updates = [{ id: 'update-fixture', bankId: source.quizId }];
+  const submitted = { status: 'submitted', reviewer: null, note: null, updateId: null };
+  const claimed = {
+    status: 'in-review',
+    reviewer: 'reviewer-01',
+    note: 'Review started.',
+    updateId: null,
+  };
+  const resolved = {
+    ...claimed,
+    status: 'resolved',
+    note: 'Checked with the source.',
+    updateId: updates[0].id,
+  };
+  assert.deepEqual(prepareReportReview(submitted, claimed, source, updates), claimed);
+  assert.deepEqual(prepareReportReview(claimed, resolved, source, updates), resolved);
+  for (const [before, after] of [
+    [submitted, resolved],
+    [resolved, claimed],
+    [claimed, { ...resolved, reviewer: 'reviewer-02' }],
+    [claimed, { ...resolved, updateId: 'unknown-update' }],
+  ])
+    assert.throws(() => prepareReportReview(before, after, source, updates), {
+      code: 'REPORT_REVIEW',
+    });
 });

@@ -63,6 +63,7 @@ export function AuthProvider({ children }) {
           displayName: firebaseUser.displayName,
           photoURL: firebaseUser.photoURL,
           emailVerified: firebaseUser.emailVerified,
+          isAnonymous: firebaseUser.isAnonymous === true,
         };
 
         setUser(userData);
