@@ -339,6 +339,50 @@
   min-height: 44px;
   min-width: 44px;
 }
+.question-report-modal .ant-modal-content {
+  overflow-wrap: anywhere;
+}
+.question-report-modal .ant-btn,
+.question-report-modal .ant-modal-close,
+.question-report-fields select {
+  min-height: 44px;
+}
+.question-report-modal .question-report-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.question-report-preview dd {
+  margin-inline-start: 0;
+  white-space: pre-wrap;
+}
+.question-report-preview dt {
+  font-weight: 600;
+}
+.question-report-list {
+  list-style: none;
+  padding: 0;
+}
+.question-report-list li {
+  padding-block: 8px;
+}
+.question-report-list p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+@media (max-width: 700px), (max-height: 500px) {
+  .question-report-modal .ant-modal {
+    top: 12px;
+    padding-bottom: 0;
+  }
+  .question-report-modal .ant-modal-content {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 24px);
+  }
+  .question-report-modal .ant-modal-body {
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
 .study-navigation-bar {
   margin-top: 20px;
 }
