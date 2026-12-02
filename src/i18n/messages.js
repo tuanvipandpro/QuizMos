@@ -3,6 +3,7 @@ import { SPACED_REVISION_MESSAGES } from './spacedRevisionMessages.js';
 import { CERTIFICATION_OUTCOME_MESSAGES } from './certificationOutcomeMessages.js';
 import { QUESTION_REPORT_MESSAGES } from './questionReportMessages.js';
 
+import { discussionMessages } from './discussionMessages.js';
 export const vi = {
   'Offline update available': 'Có bản cập nhật ngoại tuyến',
   'Available offline': 'Có thể học ngoại tuyến',
@@ -29,6 +30,7 @@ export const vi = {
   ...CERTIFICATION_OUTCOME_MESSAGES,
   ...SPACED_REVISION_MESSAGES,
   ...STUDY_ROADMAP_MESSAGES,
+  ...discussionMessages,
   '{count} questions available for short Practice. Notes and full-bank sessions are kept.':
     'Có {count} câu cho luyện tập ngắn. Ghi chú và các lượt luyện toàn bộ bank được giữ nguyên.',
   'Notebook revision is untimed Practice. Each question keeps its original source.':

@@ -68,6 +68,7 @@ import './markdown.css';
 
 const { Content } = Layout;
 const { Title, Text } = Typography;
+const BankDiscussion = lazy(() => import('./components/BankDiscussion'));
 const QuizPdfExport = lazy(() => import('./components/QuizPdfExport'));
 const PracticeMode = lazy(() => import('./components/PracticeMode'));
 const ExamMode = lazy(() => import('./components/ConfiguredExam'));
@@ -865,6 +866,7 @@ export default function App() {
             </Typography.Paragraph>
           )}
         </div>
+        <BankDiscussion quiz={active} user={user} />
         <QuizPdfExport key={`pdf:${studyId}:${uid || 'guest'}`} quiz={active} />
         <QuizMode
           key={`${active.id}:${uid || 'guest'}`}
