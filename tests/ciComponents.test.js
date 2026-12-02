@@ -13,6 +13,16 @@ const change = (file, extra = {}) => ({
   after: '100644',
   ...extra,
 });
+test('private storage is validated independently of App AI publication', () => {
+  const privateChange = change('worker/custom-quizzes/storage.js');
+  assert.deepEqual(classifyTargets([privateChange]), { frontend: false, backend: true });
+  assert.deepEqual(classifyReleases([privateChange]), { frontend: false, backend: false });
+  assert.deepEqual(classifyTargets([change('src/utils/customQuizModel.js')]), {
+    frontend: true,
+    backend: true,
+  });
+});
+
 const selected = (...files) => classifyTargets(files.map((file) => change(file)));
 
 test('component ownership selects frontend, backend or both without suppressing shared changes', () => {

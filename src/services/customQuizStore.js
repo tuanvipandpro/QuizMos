@@ -6,6 +6,20 @@ export function createCustomQuizStore(service, { onInvalidate = () => {} } = {})
     session = 0,
     request = 0,
     stop = null;
+  let selectedId = null;
+  let cached = null;
+  async function fetchList(uid, epoch) {
+    const target = selectedId;
+    const rows = await service.list(uid);
+    const selected = service.content && rows.find((row) => row.id === target);
+    if (!selected || session !== epoch || target !== selectedId) return rows;
+    const key = JSON.stringify([uid, selected.id, selected.contentVersion]);
+    const content = cached?.key === key ? cached.value : await service.content(uid, selected);
+    if (session === epoch && target === selectedId) cached = { key, value: content };
+    return rows.map((row) =>
+      row === selected ? { ...row, questions: content.questions, invalid: content.invalid } : row
+    );
+  }
   const listeners = new Set();
   const publish = (patch) => {
     state = { ...state, ...patch };
@@ -49,7 +63,7 @@ export function createCustomQuizStore(service, { onInvalidate = () => {} } = {})
       token = request;
     publish({ loading: true, error: null });
     try {
-      const quizzes = await service.list(uid);
+      const quizzes = await fetchList(uid, epoch);
       if (session !== epoch || request !== token) return;
       receive(quizzes);
       watch(uid, epoch, token);
@@ -69,7 +83,7 @@ export function createCustomQuizStore(service, { onInvalidate = () => {} } = {})
       const slot = await service[method](uid, ...args);
       if (session !== epoch) throw customQuizError('SESSION_CHANGED');
       if (method === 'replace' || method === 'remove') onInvalidate(uid, args[0]);
-      const quizzes = await service.list(uid);
+      const quizzes = await fetchList(uid, epoch);
       if (session !== epoch) throw customQuizError('SESSION_CHANGED');
       receive(quizzes);
       return quizzes.find((quiz) => quiz.slotId === slot) || null;
@@ -88,12 +102,21 @@ export function createCustomQuizStore(service, { onInvalidate = () => {} } = {})
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    activate(uid, enabled) {
+    activate(uid, enabled, selection = null, context = null) {
+      selectedId = selection;
       stopWatching();
       active = !!uid && enabled;
-      if (state.uid !== (uid || null)) {
+      if (state.uid !== (uid || null) || state.context !== context) {
+        cached = null;
         session++;
-        publish({ uid: uid || null, quizzes: [], error: null, pending: null, loading: active });
+        publish({
+          uid: uid || null,
+          context,
+          quizzes: [],
+          error: null,
+          pending: null,
+          loading: active,
+        });
       }
       if (active) return reload();
       publish({ loading: false });

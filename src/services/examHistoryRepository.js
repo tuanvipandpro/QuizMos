@@ -51,7 +51,10 @@ const readQuota = (snapshot) => {
 };
 
 /** Online owner-scoped IO. Receipts make deletion terminal for an attempt ID. */
-export function createExamHistoryRepository(db, { transact = runTransaction } = {}) {
+export function createExamHistoryRepository(
+  db,
+  { transact = runTransaction, loadPrivate = null } = {}
+) {
   const root = (uid) => {
     if (typeof uid !== 'string' || !uid || uid.includes('/')) throw historyError('AUTH');
     return doc(db, 'users', uid);
@@ -184,13 +187,13 @@ export function createExamHistoryRepository(db, { transact = runTransaction } = 
         if (current.count >= EXAM_HISTORY_LIMIT) throw historyError('QUOTA');
         const source = attempt.summary.source;
         if (source.kind === 'custom') {
-          const currentSource = await tx.get(
-            doc(collection(root(uid), 'customQuizzes'), source.slotId)
-          );
+          const currentSource = loadPrivate
+            ? await loadPrivate(uid, source.slotId)
+            : (await tx.get(doc(collection(root(uid), 'customQuizzes'), source.slotId))).data();
           if (
-            !currentSource.exists() ||
-            currentSource.data().instanceId !== source.instanceId ||
-            currentSource.data().contentVersion !== source.contentVersion
+            !currentSource ||
+            currentSource.instanceId !== source.instanceId ||
+            currentSource.contentVersion !== source.contentVersion
           )
             throw historyError('SOURCE_CHANGED');
         }

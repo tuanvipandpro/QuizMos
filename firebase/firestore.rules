@@ -113,6 +113,18 @@ service cloud.firestore {
         && getAfter(ownSlot()).data.id == id && getAfter(ownSlot()).data.url == null;
     }
     // Users collection - mỗi user chỉ có thể đọc/ghi profile của chính mình
+    function quizAuthority(){
+      let path=/databases/$(database)/documents/quizmosControl/customStorage;
+      return exists(path)?get(path).data.authority:'firestore';
+    }
+    function validPrivateSource(uid,slot,instance,version){
+      let id=instance+'_v'+string(version);
+      let old=/databases/$(database)/documents/users/$(uid)/customQuizzes/$(slot);
+      return quizAuthority()=='cloudflare'
+        ? (get(/databases/$(database)/documents/users/$(uid)/customSourceGrants/$(id)).data.slot==slot
+          && !exists(/databases/$(database)/documents/users/$(uid)/customSourceRevocations/$(id)))
+        : (quizAuthority()=='firestore' && get(old).data.instanceId==instance && get(old).data.contentVersion==version);
+    }
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
 
@@ -199,8 +211,7 @@ service cloud.firestore {
               && source.slotId == null && source.instanceId == null && source.contentVersion == null)
             || (source.kind == 'custom' && historyId(source.id) && source.id == source.instanceId
               && source.slotId in ['slot-1','slot-2','slot-3'] && source.contentVersion is int && source.contentVersion > 0
-              && get(/databases/$(database)/documents/users/$(userId)/customQuizzes/$(source.slotId)).data.instanceId == source.instanceId
-              && get(/databases/$(database)/documents/users/$(userId)/customQuizzes/$(source.slotId)).data.contentVersion == source.contentVersion));
+              && validPrivateSource(userId,source.slotId,source.instanceId,source.contentVersion)));
       }
       function historySummary(d,id) {
         return d.keys().hasAll(['schemaVersion','attemptId','source','startedAt','endedAt','elapsedMs','feedbackMode','gradingVersion','endReason','questionCount','correct','incorrect','unanswered','passed','payloadHash','createdAt'])
@@ -305,8 +316,7 @@ service cloud.firestore {
       }
       function notebookSourceCurrent(r) {
         return r.kind == 'bank'
-          || (get(/databases/$(database)/documents/users/$(userId)/customQuizzes/$(r.slotId)).data.instanceId == r.instanceId
-            && get(/databases/$(database)/documents/users/$(userId)/customQuizzes/$(r.slotId)).data.contentVersion == r.contentVersion);
+          || validPrivateSource(userId,r.slotId,r.instanceId,r.contentVersion);
       }
       function notebookReview(d) {
         return !('reviewSchedule' in d)
@@ -408,8 +418,7 @@ service cloud.firestore {
       function questionReportCurrentCustom(s) {
         let parts = s.quizId.split(':');
         let slot = parts[1];
-        let stored = get(/databases/$(database)/documents/users/$(userId)/customQuizzes/$(slot)).data;
-        return stored.instanceId == parts[2] && stored.contentVersion == s.contentVersion;
+        return validPrivateSource(userId,slot,parts[2],s.contentVersion);
       }
       function questionReportSource(s) {
         let fields = ['kind','quizId','questionId','contentVersion','fingerprint'];
@@ -519,13 +528,13 @@ service cloud.firestore {
           );
         }
         // Profile ownership alone does not grant access: this explicit child rule does.
-        allow read: if owner();
-        allow create: if owner() && validSlot() && validQuiz(request.resource.data)
+        allow read: if owner() && quizAuthority()!='cloudflare';
+        allow create: if owner() && quizAuthority()=='firestore' && validSlot() && validQuiz(request.resource.data)
           && request.resource.data.revision == 1 && request.resource.data.contentVersion == 1
           && request.resource.data.createdAt == request.time && request.resource.data.checkpoint == null;
-        allow update: if owner() && validSlot() && validQuiz(request.resource.data)
+        allow update: if owner() && quizAuthority()=='firestore' && validSlot() && validQuiz(request.resource.data)
           && validUpdate(request.resource.data, resource.data);
-        allow delete: if owner() && validSlot();
+        allow delete: if owner() && quizAuthority()=='firestore' && validSlot();
       }
     }
   }

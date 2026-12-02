@@ -17,6 +17,9 @@ if (
   originUrl.origin !== testOrigin
 )
   throw new Error('The E2E origin must be an HTTP loopback origin.');
+let privateHarness;
+const privateRuntime = () =>
+  (privateHarness ??= import('./privateQuizHarness.mjs').then((m) => m.privateQuizHarness()));
 const behavior = new Map();
 const server = http.createServer(async (incoming, outgoing) => {
   const url = new URL(incoming.url, 'http://127.0.0.1:5176');
@@ -25,6 +28,28 @@ const server = http.createServer(async (incoming, outgoing) => {
     'Access-Control-Allow-Origin': testOrigin,
   };
   try {
+    if (url.pathname === '/__test/custom-token') {
+      outgoing.writeHead(200, headers);
+      outgoing.end(
+        JSON.stringify({ token: await (await privateRuntime()).token(url.searchParams.get('uid')) })
+      );
+      return;
+    }
+    if (url.pathname.startsWith('/v1/custom-quizzes')) {
+      const h = await privateRuntime();
+      h.env.ALLOWED_ORIGINS = testOrigin;
+      const chunks = [];
+      for await (const chunk of incoming) chunks.push(chunk);
+      const payload = Buffer.concat(chunks);
+      const result = await h.fetchImpl(url.href, {
+        method: incoming.method,
+        headers: incoming.headers,
+        ...(payload.length ? { body: payload } : {}),
+      });
+      outgoing.writeHead(result.status, Object.fromEntries(result.headers));
+      outgoing.end(await result.text());
+      return;
+    }
     if (url.pathname === '/__test/token') {
       outgoing.writeHead(200, headers);
       outgoing.end(JSON.stringify({ token: await harness.token(url.searchParams.get('uid')) }));
@@ -95,6 +120,7 @@ const server = http.createServer(async (incoming, outgoing) => {
 server.listen(5176, '127.0.0.1', () => process.stdout.write('Local App AI test API ready\n'));
 async function stop() {
   server.close();
+  if (privateHarness) await (await privateHarness).dispose();
   await harness.dispose();
   process.exit(0);
 }

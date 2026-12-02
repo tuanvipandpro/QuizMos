@@ -101,6 +101,11 @@ const sharedRuntimeFiles = new Set([
 ]);
 const sharedFiles = new Set([
   ...sharedRuntimeFiles,
+  'src/utils/customQuizModel.js',
+  'src/data/customQuizLimits.js',
+  'src/utils/secureId.js',
+  'src/utils/questionFingerprint.js',
+  'src/utils/contentHash.js',
   'tests/questionFormats.test.js',
   'tests/explanationPrompt.test.js',
   'tests/ciPlan.test.js',
@@ -146,6 +151,8 @@ export function classifyReleases(changes) {
   for (const change of changes) {
     if (!regularChange(change)) throw new Error('Unverifiable release change.');
     const { file } = change;
+    // Private quiz storage has its own bindings and explicitly authorized deployment.
+    if (file.startsWith('worker/custom-quizzes/')) continue;
     if (sharedRuntimeFiles.has(file) || ['package.json', 'yarn.lock'].includes(file)) {
       frontend = true;
       backend = true;

@@ -77,7 +77,10 @@ export async function readNotebookEntry(snapshot) {
 }
 
 /** All reads are online. The caller retains commands across response loss. */
-export function createStudyNotebookRepository(db, { transact = runTransaction } = {}) {
+export function createStudyNotebookRepository(
+  db,
+  { transact = runTransaction, loadPrivate = null } = {}
+) {
   const root = (uid) => {
     if (typeof uid !== 'string' || !uid || uid.includes('/')) throw notebookError('AUTH');
     return doc(db, 'users', uid);
@@ -187,15 +190,16 @@ export function createStudyNotebookRepository(db, { transact = runTransaction } 
             // Retained notes may be edited/deleted after source removal. New rows
             // and outcome capture must still point to the current private source.
             if (command.ref.kind === 'custom' && (!entry || command.change.kind === 'outcome')) {
-              const source = await tx.get(
-                doc(collection(root(uid), 'customQuizzes'), command.ref.slotId)
-              );
-              const data = source.data();
+              const data = loadPrivate
+                ? await loadPrivate(uid, command.ref.slotId)
+                : (
+                    await tx.get(doc(collection(root(uid), 'customQuizzes'), command.ref.slotId))
+                  ).data();
               const question = data?.questions?.find(
                 (q) => String(q.id) === command.ref.questionId
               );
               if (
-                !source.exists() ||
+                !data ||
                 data.instanceId !== command.ref.instanceId ||
                 data.contentVersion !== command.ref.contentVersion ||
                 !question ||

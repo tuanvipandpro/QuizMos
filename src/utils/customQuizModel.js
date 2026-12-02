@@ -138,6 +138,9 @@ export function normalizeCustomError(error) {
 }
 
 export const CUSTOM_QUIZ_MESSAGES = {
+  CUSTOM_RATE: 'Too many quiz changes. Try again in a minute.',
+  CUSTOM_MAINTENANCE: 'Saved quizzes are under maintenance. Your input is kept for retry.',
+  CUSTOM_MISSING: 'This saved quiz is no longer available. Open My quizzes to reload your list.',
   CUSTOM_REJECTED:
     'The server rejected this quiz. Check its format and reduce its size, then retry.',
   CUSTOM_AUTH: 'Sign in to save and manage your private quizzes.',
