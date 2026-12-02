@@ -157,6 +157,11 @@ export function classifyReleases(changes) {
       frontend = true;
       backend = true;
     } else if (
+      [
+        'scripts/offlineBuild.mjs',
+        'scripts/offline-worker.template',
+        'scripts/retire-offline-worker.template',
+      ].includes(file) ||
       file.startsWith('public/') ||
       (file.startsWith('src/') && !/(?:^|\/)README\.md$/.test(file)) ||
       ['index.html', 'vite.config.js'].includes(file)

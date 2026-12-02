@@ -2,6 +2,104 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    function discussionUser() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+    function discussionMod() { return discussionUser() && request.auth.token.get('quizModerator',false) == true; }
+    function discussionSource(bank,id) { return /databases/$(database)/documents/discussionBanks/$(bank)/submissions/$(id); }
+    function discussionThread(bank,id) { return /databases/$(database)/documents/discussionBanks/$(bank)/threads/$(id); }
+    function discussionPublic(bank,id,thread) {
+      return thread == null ? discussionThread(bank,id) : /databases/$(database)/documents/discussionBanks/$(bank)/threads/$(thread)/replies/$(id);
+    }
+    function discussionCharge(bank,id,type) {
+      let q=getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/discussionState/last).data;
+      return q.at==request.time && q.bank==bank && q.id==id && q.type==type;
+    }
+    function discussionParentOpen(bank,thread) {
+      return thread==null || (certId(thread) && get(discussionThread(bank,thread)).data.locked==false);
+    }
+    match /users/{uid}/discussionState/last {
+      function paired(q) {
+        return q.keys().hasOnly(['bank','id','type','at']) && q.at==request.time && certBank(q.bank)
+          && ((q.type=='post' && certId(q.id) && getAfter(discussionSource(q.bank,q.id)).data.owner==uid
+              && getAfter(discussionSource(q.bank,q.id)).data.updatedAt==request.time)
+            || (q.type=='flag' && getAfter(/databases/$(database)/documents/discussionBanks/$(q.bank)/reports/$(q.id)).data.owner==uid
+              && getAfter(/databases/$(database)/documents/discussionBanks/$(q.bank)/reports/$(q.id)).data.at==request.time));
+      }
+      allow create: if discussionUser() && request.auth.uid==uid && paired(request.resource.data);
+      allow update: if discussionUser() && request.auth.uid==uid && paired(request.resource.data)
+        && resource.data.at + duration.value(30,'s') <= request.time;
+    }
+    match /discussionBanks/{bank} {
+      function projected(id,thread,d) {
+        let p=getAfter(discussionSource(bank,id)).data;
+        return p.thread==thread && p.status=='published'
+          && d=={'alias':p.alias,'text':p.text,'questionId':p.questionId,'fingerprint':p.fingerprint,
+            'locked':p.locked,'revision':p.revision,'updatedAt':p.updatedAt};
+      }
+      function canRemove(id) {
+        let p=getAfter(discussionSource(bank,id)).data;
+        return p.status!='published' && (discussionMod() || (discussionUser() && p.owner==request.auth.uid));
+      }
+      match /threads/{threadId} {
+        allow get: if true;
+        allow list: if request.query.limit <= 15;
+        allow create,update: if discussionMod() && projected(threadId,null,request.resource.data);
+        allow delete: if canRemove(threadId);
+        match /replies/{id} {
+          allow get: if exists(discussionThread(bank,threadId));
+          allow list: if request.query.limit <= 15 && exists(discussionThread(bank,threadId));
+          allow create,update: if discussionMod() && discussionParentOpen(bank,threadId) && projected(id,threadId,request.resource.data);
+          allow delete: if canRemove(id);
+        }
+      }
+      match /submissions/{id} {
+        function valid(d) {
+          let fields=['owner','thread','text','alias','questionId','fingerprint','locked','revision','operation','status','updatedAt'];
+          return certBank(bank) && bank!='custom' && certId(id) && d.keys().hasAll(fields) && d.keys().hasOnly(fields)
+            && d.updatedAt==request.time && certId(d.operation) && d.revision is int && d.locked is bool
+            && (d.thread==null || (certId(d.thread) && d.thread!=id && !d.locked))
+            && ((d.questionId==null && d.fingerprint==null) ||
+              (d.questionId is string && d.questionId.size()>0 && d.questionId.toUtf8().size()<=256
+              && d.fingerprint is string && d.fingerprint.matches('[a-f0-9]{64}')))
+            && d.alias is string && d.alias.size()<=60 && d.text is string && d.text.size()<=2000
+            && (d.status=='removed' ? (d.alias=='' && d.text=='') : (d.alias.trim().size()>0 && d.text.trim().size()>0));
+        }
+        function ownerEdit(d,old) {
+          return discussionUser() && old.owner==request.auth.uid && old.status!='removed'
+            && d.locked==old.locked && !existsAfter(discussionPublic(bank,id,d.thread))
+            && (d.status=='removed' || (d.status=='pending' && discussionParentOpen(bank,d.thread)
+              && discussionCharge(bank,id,'post')));
+        }
+        function review(d,old) {
+          return discussionMod() && old.status!='removed'
+            && d.diff(old).affectedKeys().hasOnly(['locked','revision','status','updatedAt'])
+            && ((d.status=='hidden' && !existsAfter(discussionPublic(bank,id,d.thread)))
+              || (d.status=='published' && discussionParentOpen(bank,d.thread)
+                && projected(id,d.thread,getAfter(discussionPublic(bank,id,d.thread)).data)));
+        }
+        allow get: if discussionMod() || (discussionUser() && (resource==null || resource.data.owner==request.auth.uid));
+        allow list: if request.query.limit<=15 && (discussionMod() || (discussionUser() && resource.data.owner==request.auth.uid));
+        allow create: if discussionUser() && valid(request.resource.data) && request.resource.data.owner==request.auth.uid
+          && request.resource.data.revision==1 && request.resource.data.status=='pending'
+          && !request.resource.data.locked && discussionParentOpen(bank,request.resource.data.thread) && discussionCharge(bank,id,'post');
+        allow update: if valid(request.resource.data) && request.resource.data.owner==resource.data.owner
+          && request.resource.data.thread==resource.data.thread && request.resource.data.revision==resource.data.revision+1
+          && (ownerEdit(request.resource.data,resource.data) || review(request.resource.data,resource.data));
+      }
+      match /reports/{id} {
+        allow get: if discussionMod() || (discussionUser() && (resource==null || resource.data.owner==request.auth.uid));
+        allow list: if discussionMod() && request.query.limit<=15;
+        allow create: if discussionUser() && request.resource.data.keys().hasOnly(['owner','post','thread','at'])
+          && request.resource.data.owner==request.auth.uid && certId(request.resource.data.post)
+          && id==request.auth.uid+'_'+request.resource.data.post && request.resource.data.at==request.time
+          && (request.resource.data.thread==null || (certId(request.resource.data.thread) && exists(discussionThread(bank,request.resource.data.thread))))
+          && exists(discussionPublic(bank,request.resource.data.post,request.resource.data.thread))
+          && discussionCharge(bank,id,'flag');
+        allow delete: if discussionMod();
+      }
+    }
     function certSignedIn() {
       return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous';
     }

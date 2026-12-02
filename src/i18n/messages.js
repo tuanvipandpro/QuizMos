@@ -3,11 +3,34 @@ import { SPACED_REVISION_MESSAGES } from './spacedRevisionMessages.js';
 import { CERTIFICATION_OUTCOME_MESSAGES } from './certificationOutcomeMessages.js';
 import { QUESTION_REPORT_MESSAGES } from './questionReportMessages.js';
 
+import { discussionMessages } from './discussionMessages.js';
 export const vi = {
+  'Offline update available': 'Có bản cập nhật ngoại tuyến',
+  'Available offline': 'Có thể học ngoại tuyến',
+  'Update download': 'Cập nhật bản tải',
+  'Download for offline practice': 'Tải để luyện ngoại tuyến',
+  'Remove download': 'Xóa bản tải',
+  'Downloading illustrations: {count}/{total}': 'Đang tải hình: {count}/{total}',
+  'Offline. Downloaded banks support Practice. AI and cloud features require a connection.':
+    'Đang ngoại tuyến. Bạn có thể luyện tập với đề đã tải. AI và tính năng đám mây cần kết nối mạng.',
+  'Download failed. Check your connection and retry.':
+    'Tải thất bại. Kiểm tra kết nối rồi thử lại.',
+  'Download changed in another tab. Try again.': 'Bản tải đã thay đổi trong tab khác. Hãy thử lại.',
+  'Offline storage is full. Remove a downloaded bank.':
+    'Bộ nhớ ngoại tuyến đã đầy. Hãy xóa một đề đã tải.',
+  'Could not save the offline bank.': 'Không thể lưu đề ngoại tuyến.',
+  'This bank exceeds the offline size limit.': 'Đề vượt giới hạn dung lượng ngoại tuyến.',
+  'A new version is available. Reopen QuizMos before downloading.':
+    'Có phiên bản mới. Mở lại QuizMos trước khi tải.',
+  'Unsupported offline illustration.': 'Không thể lưu hình minh họa ngoại tuyến.',
+  'Offline downloads are unavailable.': 'Thiết bị hiện không thể tải đề ngoại tuyến.',
+  'Offline setup did not finish. Retry the download.':
+    'Thiết lập ngoại tuyến chưa hoàn tất. Hãy thử tải lại.',
   ...QUESTION_REPORT_MESSAGES,
   ...CERTIFICATION_OUTCOME_MESSAGES,
   ...SPACED_REVISION_MESSAGES,
   ...STUDY_ROADMAP_MESSAGES,
+  ...discussionMessages,
   '{count} questions available for short Practice. Notes and full-bank sessions are kept.':
     'Có {count} câu cho luyện tập ngắn. Ghi chú và các lượt luyện toàn bộ bank được giữ nguyên.',
   'Notebook revision is untimed Practice. Each question keeps its original source.':

@@ -3,6 +3,7 @@ import { Alert, Button, Modal } from 'antd';
 import { ZoomInOutlined, ZoomOutOutlined } from '@ant-design/icons';
 import { useLanguage } from '../contexts/LanguageContext';
 import './QuestionImage.css';
+import { useOfflineImage } from '../contexts/OfflineImages';
 
 const FIT_SCALE = 1;
 const MAX_SCALE = 4;
@@ -14,6 +15,7 @@ export default function QuestionImage({
   unavailableMessage = 'Question illustration is unavailable.',
 }) {
   const { t } = useLanguage();
+  const resolved = useOfflineImage(src);
   const trigger = useRef(null);
   const [aspect, setAspect] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -40,7 +42,7 @@ export default function QuestionImage({
         }}
       >
         <img
-          src={src}
+          src={resolved}
           alt={alt}
           onLoad={({ currentTarget }) =>
             setAspect(currentTarget.naturalWidth / currentTarget.naturalHeight || 0)
@@ -86,7 +88,7 @@ export default function QuestionImage({
             <div className="question-image-scroll" role="region" aria-label={alt} tabIndex={0}>
               <img
                 className="question-image-preview"
-                src={src}
+                src={resolved}
                 alt={alt}
                 style={{ '--question-image-aspect': aspect, '--question-image-scale': scale }}
                 onError={() => setPreviewFailed(true)}

@@ -22,6 +22,18 @@ export default defineConfig(({ command }) => {
     resolve: {
       alias: [
         {
+          find: /^(?:.*\/)?discussionService(?:\.js)?$/,
+          replacement: fileURLToPath(
+            new URL('./tests/fixtures/discussionService.js', import.meta.url)
+          ),
+        },
+        {
+          find: /^(?:.*\/)?discussionConfig(?:\.js)?$/,
+          replacement: fileURLToPath(
+            new URL('./tests/fixtures/discussionConfig.js', import.meta.url)
+          ),
+        },
+        {
           find: /^(?:.*\/)?questionReportConfig(?:\.js)?$/,
           replacement: fileURLToPath(
             new URL('./tests/fixtures/questionReportConfig.js', import.meta.url)
