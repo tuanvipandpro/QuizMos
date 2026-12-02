@@ -15,6 +15,8 @@ import { latestSavedQuiz } from '../utils/quizProgress';
 import { getProviderBrand } from '../data/providerBrands';
 import ProviderIdentity from './ProviderIdentity';
 
+import OfflineBankControl from './OfflineBankControl';
+
 const { Title, Text, Paragraph } = Typography;
 const slug = (provider) => provider.toLowerCase().replaceAll(' ', '-');
 
@@ -62,6 +64,7 @@ export default function QuizLibrary({
         {t(progressState.progress[quiz.id] ? 'Resume' : 'Practice')}
       </Button>
       <Button onClick={() => onOpen(quiz, 'overview', false, 'exam')}>{t('Mock exam')}</Button>
+      <OfflineBankControl quiz={quiz} />
       {getQuickSummary(quiz.id) && (
         <Button
           type="link"
