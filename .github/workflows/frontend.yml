@@ -88,7 +88,7 @@ jobs:
       - run: node scripts/check-browser-image.mjs
       - name: Verify installable offline production build
         if: matrix.shard == 1
-        run: yarn build && yarn test:offline
+        run: yarn build && node scripts/test-offline-build.mjs
       - name: Run selected browser checks
         run: |
           if [ "$CI_PROFILE" = "assets" ]; then
