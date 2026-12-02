@@ -5,11 +5,11 @@ import { QUESTION_REPORT_MESSAGES } from './questionReportMessages.js';
 
 import { discussionMessages } from './discussionMessages.js';
 export const vi = {
-  ...discussionMessages,
   ...QUESTION_REPORT_MESSAGES,
   ...CERTIFICATION_OUTCOME_MESSAGES,
   ...SPACED_REVISION_MESSAGES,
   ...STUDY_ROADMAP_MESSAGES,
+  ...discussionMessages,
   '{count} questions available for short Practice. Notes and full-bank sessions are kept.':
     'Có {count} câu cho luyện tập ngắn. Ghi chú và các lượt luyện toàn bộ bank được giữ nguyên.',
   'Notebook revision is untimed Practice. Each question keeps its original source.':
