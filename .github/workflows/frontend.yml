@@ -27,6 +27,7 @@ jobs:
       - uses: ./.github/actions/setup
       - run: yarn verify
         env:
+          VITE_BANK_DISCUSSIONS_ENABLED: ${{ vars.VITE_BANK_DISCUSSIONS_ENABLED || 'false' }}
           VITE_APP_AI_URL: ${{ vars.VITE_APP_AI_URL }}
           VITE_EXAM_HISTORY_ENABLED: ${{ vars.VITE_EXAM_HISTORY_ENABLED || 'false' }}
           VITE_STUDY_NOTEBOOK_ENABLED: ${{ vars.VITE_STUDY_NOTEBOOK_ENABLED || 'false' }}
