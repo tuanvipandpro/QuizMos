@@ -1,0 +1,38 @@
+const scope = self.registration.scope;
+const prefix = 'quizmos-shell:' + scope + ':';
+const version = '__INDEX_HASH__';
+const name = prefix + version;
+const assets = new Set(__ASSETS__.map(file => new URL(file, scope).href));
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(name);
+  const response = await fetch(new URL('index.html',scope), {cache:'reload',credentials:'omit'});
+  if (!response.ok) throw Error('Shell unavailable');
+  const hash = await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
+  if (Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('') !== version)
+    throw Error('Build changed during installation');
+  await cache.addAll(Array.from(assets, url => new Request(url,{cache:'reload',credentials:'omit'})));
+  await cache.put(scope,response);
+})()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  for (const key of await caches.keys()) if (key.startsWith(prefix) && key !== name) await caches.delete(key);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  const shell = request.mode === 'navigate' && url.origin + url.pathname === scope;
+  if (!shell && !assets.has(url.href)) return;
+  event.respondWith((async () => {
+    const cached = await (await caches.open(name)).match(shell ? scope : request);
+    // The library's explicit Refresh quizzes action probes the network before
+    // navigating. Honor that request without activating a new worker in other tabs.
+    if (shell && url.searchParams.has('quizmos-refresh')) {
+      try {
+        const fresh = await fetch(request, {cache:'reload'});
+        if (fresh.ok && fresh.headers.get('content-type')?.includes('text/html')) return fresh;
+      } catch { /* Offline reload of a bookmarked refresh URL uses the installed shell. */ }
+    }
+    return cached || fetch(request);
+  })());
+});

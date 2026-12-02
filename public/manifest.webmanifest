@@ -1,0 +1,22 @@
+{
+  "name": "QuizMos",
+  "short_name": "QuizMos",
+  "id": "./",
+  "start_url": "./#/library",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#245db4",
+  "background_color": "#192e49",
+  "icons": [
+    {
+      "src": "offline-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "offline-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

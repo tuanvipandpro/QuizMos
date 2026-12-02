@@ -27,6 +27,7 @@ jobs:
       - uses: ./.github/actions/setup
       - run: yarn verify
         env:
+          VITE_OFFLINE_DISABLED: ${{ vars.VITE_OFFLINE_DISABLED || 'false' }}
           VITE_APP_AI_URL: ${{ vars.VITE_APP_AI_URL }}
           VITE_EXAM_HISTORY_ENABLED: ${{ vars.VITE_EXAM_HISTORY_ENABLED || 'false' }}
           VITE_STUDY_NOTEBOOK_ENABLED: ${{ vars.VITE_STUDY_NOTEBOOK_ENABLED || 'false' }}
@@ -86,6 +87,9 @@ jobs:
         with:
           dependency-platform: playwright-${{ hashFiles('.github/workflows/frontend.yml') }}
       - run: node scripts/check-browser-image.mjs
+      - name: Verify installable offline production build
+        if: matrix.shard == 1
+        run: yarn build && node scripts/test-offline-build.mjs
       - name: Run selected browser checks
         run: |
           if [ "$CI_PROFILE" = "assets" ]; then

@@ -36,6 +36,9 @@ import {
 } from './utils/customQuizModel';
 import QuizLibrary from './components/QuizLibrary';
 import MyQuizzes from './components/MyQuizzes';
+import { OfflineImages } from './contexts/OfflineImages';
+import { readOfflineBank } from './services/offlineBanks';
+import OfflineNotice from './components/OfflineNotice';
 import QuizMode from './components/QuizMode';
 import { AB_100_ASSOCIATE_CERTIFICATIONS } from './data/certificationProfiles.js';
 import SignInModal from './components/SignInModal';
@@ -332,7 +335,8 @@ export default function App() {
         }
         const quiz = findQuiz(id);
         if (!quiz) throw new Error('This quiz is no longer available.');
-        let questions = cache.current.get(id);
+        const saved = await readOfflineBank(id).catch(() => null);
+        let questions = saved?.questions || cache.current.get(id);
         if (!questions) {
           const response = await fetch(import.meta.env.BASE_URL + quiz.file, {
             signal: controller.signal,
@@ -342,7 +346,7 @@ export default function App() {
           validateQuizQuestions(questions, { allowLegacyIncomplete: true });
           cache.current.set(id, questions);
         }
-        if (current) setLoaded({ ...quiz, questions, kind: 'bank' });
+        if (current) setLoaded({ ...quiz, questions, offlineImages: saved?.images, kind: 'bank' });
       } catch (error) {
         if (current && error.name !== 'AbortError') setLoadError(error.message);
       } finally {
@@ -964,7 +968,8 @@ export default function App() {
               </div>
             }
           >
-            {screen}
+            <OfflineNotice />
+            <OfflineImages.Provider value={active?.offlineImages}>{screen}</OfflineImages.Provider>
           </Suspense>
         </Content>
         {!studying && route.page !== 'home' && <AppFooter onNavigate={go} page={route.page} />}
