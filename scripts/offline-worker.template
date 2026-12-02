@@ -23,5 +23,16 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   const shell = request.mode === 'navigate' && url.origin + url.pathname === scope;
   if (!shell && !assets.has(url.href)) return;
-  event.respondWith((async () => (await (await caches.open(name)).match(shell ? scope : request)) || fetch(request))());
+  event.respondWith((async () => {
+    const cached = await (await caches.open(name)).match(shell ? scope : request);
+    // The library's explicit Refresh quizzes action probes the network before
+    // navigating. Honor that request without activating a new worker in other tabs.
+    if (shell && url.searchParams.has('quizmos-refresh')) {
+      try {
+        const fresh = await fetch(request, {cache:'reload'});
+        if (fresh.ok && fresh.headers.get('content-type')?.includes('text/html')) return fresh;
+      } catch { /* Offline reload of a bookmarked refresh URL uses the installed shell. */ }
+    }
+    return cached || fetch(request);
+  })());
 });

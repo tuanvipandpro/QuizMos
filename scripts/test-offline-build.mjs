@@ -6,9 +6,11 @@ import { chromium, expect } from '@playwright/test';
 
 const base = process.env.VITE_BASE || '/quiz-app/';
 const root = path.resolve('dist');
+let refreshNavigations = 0;
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
+    if (url.pathname === base && url.searchParams.has('quizmos-refresh')) refreshNavigations++;
     if (!url.pathname.startsWith(base)) throw Error();
     const file = path.resolve(root, url.pathname.slice(base.length) || 'index.html');
     if (!file.startsWith(root + path.sep)) throw Error();
@@ -43,6 +45,9 @@ try {
   const row = page.locator('.library-quiz-row');
   await row.getByRole('button', { name: 'Download for offline practice' }).click();
   await expect(row).toContainText('Available offline', { timeout: 60000 });
+  await page.goto(url + '?quizmos-refresh=smoke#/library');
+  await page.getByRole('textbox', { name: 'Find a certification' }).fill('DP-800');
+  assert.equal(refreshNavigations, 1);
   await row.getByRole('button', { name: 'Practice', exact: true }).click();
   await page.getByRole('radio', { name: /^D\./ }).check();
   await context.setOffline(true);
