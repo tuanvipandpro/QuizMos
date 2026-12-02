@@ -1,6 +1,4 @@
-import { doc, getDocFromServer } from 'firebase/firestore';
-import { db } from '../config/firebase';
-import { readCustomQuiz } from '../utils/customQuizModel.js';
+import { loadPrivateQuiz } from './privateQuizSource.js';
 import { createNotebookSourceResolver } from './studyNotebookSources.js';
 
 export function notebookSourceResolver() {
@@ -11,9 +9,6 @@ export function notebookSourceResolver() {
       if (!response.ok) throw new Error('Notebook source unavailable');
       return response.json();
     },
-    async loadPrivate(uid, slotId) {
-      const snapshot = await getDocFromServer(doc(db, 'users', uid, 'customQuizzes', slotId));
-      return snapshot.exists() ? readCustomQuiz(slotId, snapshot.data(), uid) : null;
-    },
+    loadPrivate: loadPrivateQuiz,
   });
 }

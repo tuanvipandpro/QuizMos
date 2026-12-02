@@ -8,7 +8,12 @@ import { historyError } from '../utils/examHistoryErrors.js';
 
 export function createHistorySourceReader(
   db,
-  { fetchImpl = globalThis.fetch, baseUrl = '/' } = {}
+  {
+    fetchImpl = globalThis.fetch,
+    baseUrl = '/',
+    loadPrivate = async (uid, slot) =>
+      (await getDocFromServer(doc(db, 'users', uid, 'customQuizzes', slot))).data(),
+  } = {}
 ) {
   return async (uid, source) => {
     if (!uid || typeof uid !== 'string' || uid.includes('/')) throw historyError('AUTH');
@@ -26,9 +31,8 @@ export function createHistorySourceReader(
         url: quizUrl(bank.id),
       };
     }
-    const snapshot = await getDocFromServer(doc(db, 'users', uid, 'customQuizzes', source.slotId));
-    if (!snapshot.exists()) return { state: 'missing' };
-    const current = snapshot.data();
+    const current = await loadPrivate(uid, source.slotId);
+    if (!current) return { state: 'missing' };
     if (current.instanceId !== source.instanceId) return { state: 'replaced' };
     validateCustomQuestions(current.questions);
     return {

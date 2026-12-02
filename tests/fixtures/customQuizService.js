@@ -49,7 +49,17 @@ const mutate = (method, uid, expected, change, checkpoint = false) => {
   write(uid, values);
   return expected.slotId;
 };
-export default {
+import { createCloudQuizHttp } from '../../src/services/cloudQuizHttp.js';
+const fixtureWorker = createCloudQuizHttp('http://127.0.0.1:5176', {
+  getCurrentUser: () => JSON.parse(localStorage.getItem('quiz-e2e-auth') || 'null'),
+  getIdToken: async (uid) =>
+    (
+      await (
+        await fetch('http://127.0.0.1:5176/__test/custom-token?uid=' + encodeURIComponent(uid))
+      ).json()
+    ).token,
+});
+const localFixture = {
   async list(uid) {
     check('list', uid);
     return records(uid);
@@ -133,3 +143,7 @@ export default {
     );
   },
 };
+
+export default sessionStorage.getItem('quiz-e2e-custom-worker') === '1'
+  ? fixtureWorker
+  : localFixture;

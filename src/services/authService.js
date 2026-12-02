@@ -93,10 +93,10 @@ class AuthService {
     return auth.currentUser;
   }
 
-  async getIdToken(uid) {
+  async getIdToken(uid, forceRefresh = false) {
     const user = auth.currentUser;
     if (!user || user.uid !== uid) throw new Error('Sign in to use App AI.');
-    const token = await user.getIdToken();
+    const token = await user.getIdToken(forceRefresh);
     if (auth.currentUser?.uid !== uid)
       throw new Error('Your sign-in session changed. Please retry.');
     return token;

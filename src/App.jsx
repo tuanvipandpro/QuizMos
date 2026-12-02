@@ -172,7 +172,12 @@ export default function App() {
       t('Your draft will remain in this tab. The timer keeps running.'),
   });
   const cloudRoute = parseCloudQuizId(route.quizId);
-  const cloud = useCustomQuizzes(uid, route.page === 'my-quizzes' || !!cloudRoute);
+  const cloud = useCustomQuizzes(
+    uid,
+    route.page === 'my-quizzes' || !!cloudRoute,
+    cloudRoute ? route.quizId : null,
+    cloudRoute ? route.mode : null
+  );
   const [query, setQuery] = useState(() =>
     route.page === 'library' ? route.params.get('search') || '' : ''
   );

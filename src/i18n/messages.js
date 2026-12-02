@@ -472,6 +472,10 @@ export const vi = {
     'Máy chủ từ chối quiz này. Kiểm tra định dạng, giảm kích thước rồi thử lại.',
   'Saved quizzes': 'Quiz đã lưu',
   '{count}/{limit} saved quizzes': 'Đã lưu {count}/{limit} quiz',
+  'Too many quiz changes. Try again in a minute.':
+    'Bạn đã thay đổi quá nhiều lần. Hãy thử lại sau một phút.',
+  'Saved quizzes are under maintenance. Your input is kept for retry.':
+    'Quiz đã lưu đang được bảo trì. Nội dung của bạn được giữ lại để thử lại.',
   'Sign in to save and manage your private quizzes.':
     'Đăng nhập để lưu và quản lý quiz riêng tư của bạn.',
   'Guest uploads stay in this tab. Saving to your account is always your choice.':
