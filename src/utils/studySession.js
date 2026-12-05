@@ -15,6 +15,11 @@ import { parseCloudQuizId } from './customQuizModel.js';
 import { sampleStudyPool } from './studySettings.js';
 import { sessionSettingsError } from './certificationProfile.js';
 import { PCA_PRACTICE_REVIEW } from '../data/pcaPracticeReview.js';
+import {
+  isOriginalAb100Exam,
+  migrateAb100Draft,
+  validOriginalAb100Selection,
+} from './ab100Revision.js';
 
 export const SESSION_PREFIX = 'quiz-study-v1:';
 
@@ -362,6 +367,7 @@ function readStoredStudySession(storage, key, questions, mode) {
     const signature = questionFingerprint(questions);
     if (saved.signature !== signature) {
       const migrated =
+        migrateAb100Draft(key, saved, questions, mode, signature) ||
         migratePcaPracticeReviewDraft(key, saved, questions, mode, signature) ||
         migratePublicBankDraft(key, saved, questions, mode);
       if (migrated) saved = migrated;
@@ -384,10 +390,11 @@ function readStoredStudySession(storage, key, questions, mode) {
         return null;
       return saved;
     }
+    const originalExam = isOriginalAb100Exam(key, saved, signature);
     if (
       !Array.isArray(saved.questions) ||
       !saved.questions.length ||
-      saved.questions.length > questions.length ||
+      (!originalExam && saved.questions.length > questions.length) ||
       saved.index >= saved.questions.length ||
       !Array.isArray(saved.answers) ||
       saved.answers.length !== saved.questions.length ||
@@ -400,7 +407,12 @@ function readStoredStudySession(storage, key, questions, mode) {
     )
       return null;
     const ids = new Set(questions.map((question) => String(question.id)));
-    if (!saved.questions.every((question) => ids.has(String(question.id)))) return null;
+    if (
+      originalExam
+        ? !validOriginalAb100Selection(saved.questions)
+        : !saved.questions.every((question) => ids.has(String(question.id)))
+    )
+      return null;
     validateQuizQuestions(saved.questions, { allowLegacyIncomplete: true });
     // Additive migration: retain the old draft and deadline, defaulting to Standard.
     return { ...saved, feedbackMode: getExamFeedbackMode(saved.feedbackMode).id };

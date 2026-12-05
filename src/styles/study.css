@@ -201,12 +201,59 @@
 .quiz-question-card > .ant-card-body {
   padding: 24px;
 }
-.question-title.ant-typography {
+.question-heading.ant-typography {
   font-size: 20px;
   line-height: 1.55;
   white-space: pre-line;
   margin: 0 0 22px;
   overflow-wrap: anywhere;
+}
+.question-case {
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.question-case summary {
+  min-height: 44px;
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.question-case summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+.question-case-body {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--app-border);
+}
+.question-case-body section,
+.question-setup-text,
+.question-instruction {
+  max-width: 75ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.question-case-body h3 {
+  margin: 1.2em 0 0.4em;
+  font-size: 1.05rem;
+}
+.question-case-body :is(p, ul),
+.question-setup-text p {
+  margin: 0 0 0.75em;
+}
+.question-case-body ul {
+  padding-inline-start: 1.4em;
+}
+.question-case-body li + li {
+  margin-top: 0.4em;
+}
+.question-setup-text,
+.question-instruction {
+  white-space: pre-line;
 }
 .question-image {
   display: block;

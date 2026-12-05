@@ -92,7 +92,7 @@ export default function PracticeMode({
   const capture = useNotebookCapture(session, currentSource, user?.uid, 'practice');
   const complete = isAnswerComplete(question, answer);
   const ai = useExplanation(question, user?.uid);
-  const saved = resolveCheckpoint(questions, progressState.progress[quizId]);
+  const saved = resolveCheckpoint(questions, progressState.progress[quizId], quizId);
   const isSaved = saved?.index === session.index && !saved.adjusted;
   const answeredCount = session.answers.filter((value, index) =>
     isAnswerComplete(questions[index], value)
