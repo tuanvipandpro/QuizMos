@@ -8,6 +8,7 @@ import {
   validateQuizQuestions,
 } from './questionModel.js';
 import { UUID_PATTERN } from './secureId.js';
+import { questionText } from './questionText.js';
 import { historyError } from './examHistoryErrors.js';
 import { contentHash } from './contentHash.js';
 import {
@@ -167,6 +168,7 @@ export function archivedQuestion(question) {
       .map((key) => [key, question[key]])
   );
   // Preserve option insertion order: it is the order the learner saw in Exam.
+  copy.question = questionText(question);
   copy.options = JSON.parse(JSON.stringify(question.options));
   copy.answer = Array.isArray(question.answer)
     ? [...question.answer].sort()

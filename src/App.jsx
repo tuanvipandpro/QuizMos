@@ -47,6 +47,7 @@ import { getQuickSummary } from './data/quickSummaries';
 import { getExamFeedbackMode } from './data/examModes';
 import { appBrand } from './data/appBrand';
 import { resolveCheckpoint } from './utils/quizProgress';
+import { questionIndexById } from './utils/ab100Revision';
 import { validateQuizQuestions } from './utils/questionModel';
 import {
   clearStudySessions,
@@ -644,7 +645,8 @@ export default function App() {
         onSignIn={openLogin}
       />
     );
-  else if (route.page === 'updates') screen = <QuizUpdatesPage onNavigate={go} />;
+  else if (route.page === 'updates')
+    screen = <QuizUpdatesPage onNavigate={go} entryId={route.params.get('entry')} />;
   else if (route.page === 'library')
     screen = (
       <QuizLibrary
@@ -725,12 +727,10 @@ export default function App() {
   else if (route.mode === 'practice') {
     const questionId = route.params.get('question');
     const relatedIndex =
-      questionId === null
-        ? null
-        : active.questions.findIndex((question) => String(question.id) === questionId);
+      questionId === null ? null : questionIndexById(active.questions, questionId, active.id);
     const checkpoint =
       route.params.get('resume') === '1'
-        ? resolveCheckpoint(active.questions, studyProgress.progress[active.id])
+        ? resolveCheckpoint(active.questions, studyProgress.progress[active.id], active.id)
         : null;
     const Practice = shortPractice ? QuickPracticeMode : PracticeMode;
     screen = (

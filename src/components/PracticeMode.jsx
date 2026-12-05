@@ -30,6 +30,7 @@ import { secureId } from '../utils/secureId.js';
 import { useNotebookCapture } from '../hooks/useNotebookCapture';
 import NotebookCaptureStatus from './NotebookCaptureStatus';
 import NotebookQuestionTools from './NotebookQuestionTools';
+import QuestionReportTool from './QuestionReportTool';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -91,7 +92,7 @@ export default function PracticeMode({
   const capture = useNotebookCapture(session, currentSource, user?.uid, 'practice');
   const complete = isAnswerComplete(question, answer);
   const ai = useExplanation(question, user?.uid);
-  const saved = resolveCheckpoint(questions, progressState.progress[quizId]);
+  const saved = resolveCheckpoint(questions, progressState.progress[quizId], quizId);
   const isSaved = saved?.index === session.index && !saved.adjusted;
   const answeredCount = session.answers.filter((value, index) =>
     isAnswerComplete(questions[index], value)
@@ -210,6 +211,13 @@ export default function PracticeMode({
               question={question}
               notebook={notebook}
               onSignIn={onSignIn}
+            />
+            <QuestionReportTool
+              user={user}
+              quiz={currentSource}
+              question={question}
+              onSignIn={onSignIn}
+              explanationsAllowed
             />
           </div>
           {!revision && !shortPractice && !isAuthenticated && (

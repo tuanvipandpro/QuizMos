@@ -1,8 +1,13 @@
 import { STUDY_ROADMAP_MESSAGES } from './studyRoadmapMessages.js';
 import { SPACED_REVISION_MESSAGES } from './spacedRevisionMessages.js';
 import { CERTIFICATION_OUTCOME_MESSAGES } from './certificationOutcomeMessages.js';
+import { QUESTION_REPORT_MESSAGES } from './questionReportMessages.js';
 
 export const vi = {
+  'Case study: {title}': 'Tình huống: {title}',
+  'Aligned all 120 AB-100 questions with the Study export and restored case studies, dropdowns and drag-and-drop questions.':
+    'Cập nhật 120 câu AB-100 theo bản Study, trình bày lại các tình huống và khôi phục câu hỏi danh sách chọn, kéo-thả.',
+  ...QUESTION_REPORT_MESSAGES,
   ...CERTIFICATION_OUTCOME_MESSAGES,
   ...SPACED_REVISION_MESSAGES,
   ...STUDY_ROADMAP_MESSAGES,

@@ -1,4 +1,5 @@
 import { canonicalQuizId } from '../data/quizAliases.js';
+import { questionIndexById } from './ab100Revision.js';
 
 function checkpointTime(checkpoint) {
   const value = checkpoint.savedAt;
@@ -37,13 +38,11 @@ export function normalizeProgress(value) {
   return Object.fromEntries(merged);
 }
 
-export function resolveCheckpoint(questions, checkpoint) {
+export function resolveCheckpoint(questions, checkpoint, quizId = checkpoint?.quizId) {
   if (!questions.length || !isCheckpoint(checkpoint)) return null;
   const hasId = checkpoint.questionId !== undefined && checkpoint.questionId !== null;
   if (hasId) {
-    const index = questions.findIndex(
-      (question) => String(question.id) === String(checkpoint.questionId)
-    );
+    const index = questionIndexById(questions, checkpoint.questionId, quizId);
     if (index !== -1)
       return { index, adjusted: index !== checkpoint.questionIndex, reason: 'moved' };
   }

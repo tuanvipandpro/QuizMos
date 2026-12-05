@@ -3,10 +3,12 @@ import { Card, Radio, Checkbox, Typography } from 'antd';
 import { CheckCircleOutlined, CloseCircleOutlined } from '@ant-design/icons';
 import StructuredQuestion from './StructuredQuestion';
 import QuestionImage from './QuestionImage';
+import QuestionPrompt from './QuestionPrompt';
+import { questionText } from '../utils/questionText';
 import { isStructuredQuestion } from '../utils/questionModel';
 import { useLanguage } from '../contexts/LanguageContext';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 export default function Question({
   data,
@@ -63,9 +65,7 @@ export default function Question({
   );
   return (
     <Card className="quiz-question-card">
-      <Title level={2} className="question-title">
-        {question}
-      </Title>
+      <QuestionPrompt text={data ? questionText(data) : question} />
       {imageUrl?.trim() && (
         <QuestionImage key={JSON.stringify([data?.id ?? question, imageUrl])} src={imageUrl} />
       )}

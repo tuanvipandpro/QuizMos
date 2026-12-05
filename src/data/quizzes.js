@@ -141,7 +141,7 @@ export const quizzes = [
     file: 'quiz/Azure/AB-100.json',
     category: 'Microsoft',
     difficulty: 'Expert',
-    totalQuestions: 135,
+    totalQuestions: 120,
     code: 'AB-100',
   },
   {

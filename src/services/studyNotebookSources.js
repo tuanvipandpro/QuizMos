@@ -7,6 +7,7 @@ import {
 } from '../utils/studyNotebook.js';
 import { validateQuizQuestions } from '../utils/questionModel.js';
 import { NOTEBOOK_ENTRY_LIMIT } from '../data/studyNotebookLimits.js';
+import { questionIndexById } from '../utils/ab100Revision.js';
 
 /** One resolver per explicit load/refresh: share bank/slot IO inside that load. */
 export function createNotebookSourceResolver({ loadBank, loadPrivate }) {
@@ -38,7 +39,8 @@ export function createNotebookSourceResolver({ loadBank, loadPrivate }) {
         if (quiz.instanceId !== ref.instanceId) return { state: 'replaced' };
         if (quiz.contentVersion !== ref.contentVersion || quiz.invalid) return { state: 'changed' };
       }
-      const question = quiz.questions.find((item) => String(item.id) === ref.questionId);
+      const question =
+        quiz.questions[questionIndexById(quiz.questions, ref.questionId, ref.quizId)];
       if (!question) return { state: 'missing' };
       const current = await createNotebookReference(quiz, question, uid);
       if (current.fingerprint !== ref.fingerprint) return { state: 'changed' };
