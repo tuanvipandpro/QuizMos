@@ -1,0 +1,123 @@
+.ab100-prerequisite {
+  margin-block-start: var(--app-space-4);
+  border: 1px solid var(--app-info-border);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface);
+  color: var(--app-text);
+}
+
+.ab100-prerequisite-intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: var(--app-space-4);
+}
+
+.ab100-prerequisite-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--app-info-bg);
+  color: var(--app-primary);
+  font-size: 20px;
+}
+
+.ab100-prerequisite-intro h2 {
+  margin: 0 0 4px;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.ab100-prerequisite-intro p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--app-muted);
+  line-height: 1.55;
+}
+
+.ab100-prerequisite-options {
+  border-top: 1px solid var(--app-border);
+}
+
+.ab100-prerequisite-options summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px var(--app-space-4);
+  border-end-start-radius: var(--app-radius-md);
+  border-end-end-radius: var(--app-radius-md);
+  color: var(--app-primary);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.ab100-prerequisite-options summary::-webkit-details-marker {
+  display: none;
+}
+
+.ab100-prerequisite-options summary:hover {
+  background: var(--app-surface-subtle);
+}
+
+.ab100-prerequisite-options summary:focus-visible {
+  outline: 2px solid var(--app-primary);
+  outline-offset: -3px;
+}
+
+.ab100-prerequisite-count {
+  min-width: 26px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--app-info-bg);
+  font-size: 12px;
+  text-align: center;
+}
+
+.ab100-prerequisite-arrow {
+  font-size: 12px;
+}
+
+.ab100-prerequisite-options[open] .ab100-prerequisite-arrow {
+  transform: rotate(180deg);
+}
+
+.ab100-prerequisite-options ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 4px var(--app-space-4) var(--app-space-4);
+  list-style: none;
+}
+
+.ab100-prerequisite-options li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--app-surface-subtle);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ab100-prerequisite-code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--app-code-bg);
+  color: var(--app-primary);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

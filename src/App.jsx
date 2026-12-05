@@ -40,7 +40,7 @@ import { OfflineImages } from './contexts/OfflineImages';
 import { readOfflineBank } from './services/offlineBanks';
 import OfflineNotice from './components/OfflineNotice';
 import QuizMode from './components/QuizMode';
-import { AB_100_ASSOCIATE_CERTIFICATIONS } from './data/certificationProfiles.js';
+import Ab100Prerequisite from './components/Ab100Prerequisite';
 import SignInModal from './components/SignInModal';
 import AppHeader from './components/AppHeader';
 import AppFooter from './components/AppFooter';
@@ -859,17 +859,7 @@ export default function App() {
               {t('{count} questions', { count: active.questions.length })}
             </Text>
           </div>
-          {active.id === 'ab-100' && active.kind === 'bank' && (
-            <Typography.Paragraph className="ab100-prerequisite-note">
-              <Text strong>{t('AB-100 certification prerequisite')}</Text>
-              <br />
-              {t(
-                'To earn the Expert certification, pass AB-100 and earn at least one of these Associate certifications.'
-              )}
-              <br />
-              {AB_100_ASSOCIATE_CERTIFICATIONS.join(' · ')}
-            </Typography.Paragraph>
-          )}
+          {active.id === 'ab-100' && active.kind === 'bank' && <Ab100Prerequisite />}
         </div>
         <BankDiscussion quiz={active} user={user} />
         <QuizPdfExport key={`pdf:${studyId}:${uid || 'guest'}`} quiz={active} />

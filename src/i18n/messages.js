@@ -296,6 +296,7 @@ export const vi = {
     'Bổ sung 101 câu luyện tập DP-800, gồm câu chọn từ danh sách và kéo thả.',
   Added: 'Đã thêm',
   'AB-100 certification prerequisite': 'Điều kiện nhận chứng chỉ AB-100',
+  'Eligible Associate certifications': 'Chứng chỉ Associate đủ điều kiện',
   'To earn the Expert certification, pass AB-100 and earn at least one of these Associate certifications.':
     'Để nhận chứng chỉ Expert, cần đỗ kỳ thi AB-100 và có ít nhất một chứng chỉ Associate trong danh sách sau.',
   Updated: 'Đã cập nhật',
