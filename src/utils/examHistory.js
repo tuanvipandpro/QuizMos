@@ -7,6 +7,7 @@ import { encodeHistorySnapshot } from './examHistorySnapshot.js';
 import { historyError } from './examHistoryErrors.js';
 import { UUID_PATTERN } from './secureId.js';
 import { EXAM_HISTORY_SCHEMA } from '../data/examHistoryLimits.js';
+import { ab100ArchiveFingerprint } from './ab100Revision.js';
 
 export function examHistorySource(quiz, uid) {
   if (!uid || !quiz) return null;
@@ -48,6 +49,21 @@ export function canArchiveExam(session, uid) {
     UUID_PATTERN.test(session.attemptId)
   );
 }
+async function archiveFingerprint(session, sourceQuestions) {
+  if (session.ab100OriginalExam) return ab100ArchiveFingerprint(session);
+  const archiveSource = examArchiveSourceQuestions(session, sourceQuestions);
+  if (!archiveSource) return null;
+  const selectedIds = new Set(session.questions.map((question) => String(question.id)));
+  if (
+    (await fingerprintQuestions(session.questions)) !==
+    (await fingerprintQuestions(
+      archiveSource.filter((question) => selectedIds.has(String(question.id)))
+    ))
+  )
+    return null;
+  return fingerprintQuestions(archiveSource);
+}
+
 export async function createHistoryAttempt(session, uid, sourceQuestions) {
   if (!uid || session.historyOwner !== uid) throw historyError('AUTH');
   if (
@@ -57,19 +73,11 @@ export async function createHistoryAttempt(session, uid, sourceQuestions) {
     !Number.isSafeInteger(session.endedAt)
   )
     throw historyError('INVALID');
-  const archiveSource = examArchiveSourceQuestions(session, sourceQuestions);
-  if (!archiveSource) throw historyError('INVALID');
-  const selectedIds = new Set(session.questions.map((question) => String(question.id)));
-  if (
-    (await fingerprintQuestions(session.questions)) !==
-    (await fingerprintQuestions(
-      archiveSource.filter((question) => selectedIds.has(String(question.id)))
-    ))
-  )
-    throw historyError('INVALID');
+  const fingerprint = await archiveFingerprint(session, sourceQuestions);
+  if (!fingerprint) throw historyError('INVALID');
   const source = {
     ...session.historySource,
-    fingerprint: await fingerprintQuestions(archiveSource),
+    fingerprint,
   };
   // Build source fields in a fixed order; option order remains meaningful in payloads.
   const canonicalSource = Object.fromEntries(

@@ -2,6 +2,15 @@
 // Review the referenced bank diff before adding or revising an entry.
 export const quizUpdates = [
   {
+    id: 'ab-100-study-2026-12-05',
+    bankId: 'ab-100',
+    kind: 'updated',
+    date: '2026-12-05',
+    summary:
+      'Aligned all 120 AB-100 questions with the Study export and restored case studies, dropdowns and drag-and-drop questions.',
+    sourceRevision: 'b38dd5bc5ce6e20b0f1eec6b15d61f3390467e14',
+  },
+  {
     id: 'dp-800-2026-11-26',
     bankId: 'dp-800',
     kind: 'added',
