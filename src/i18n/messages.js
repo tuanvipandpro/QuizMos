@@ -5,6 +5,9 @@ import { QUESTION_REPORT_MESSAGES } from './questionReportMessages.js';
 
 import { discussionMessages } from './discussionMessages.js';
 export const vi = {
+  'Case study: {title}': 'Tình huống: {title}',
+  'Aligned all 120 AB-100 questions with the Study export and restored case studies, dropdowns and drag-and-drop questions.':
+    'Cập nhật 120 câu AB-100 theo bản Study, trình bày lại các tình huống và khôi phục câu hỏi danh sách chọn, kéo-thả.',
   'Offline update available': 'Có bản cập nhật ngoại tuyến',
   'Available offline': 'Có thể học ngoại tuyến',
   'Update download': 'Cập nhật bản tải',

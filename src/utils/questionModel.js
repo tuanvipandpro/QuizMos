@@ -1,4 +1,5 @@
 import { dragDropTemplateParts } from './dragDropTemplate.js';
+import { questionText } from './questionText.js';
 
 export const questionType = (question) => question.type || 'multiple_choice';
 export const questionExplanation = (question) =>
@@ -77,7 +78,7 @@ export function formatAnswerLines(question, answer, { showKeys = false } = {}) {
 }
 
 export function formatQuestionText(question) {
-  const parts = [question.question];
+  const parts = [questionText(question)];
   if (question.imageUrl?.trim()) parts.push('Image: ' + question.imageUrl.trim());
   if (question.instruction) parts.push(question.instruction);
   if (question.template) parts.push(question.template);

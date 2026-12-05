@@ -11,8 +11,10 @@ import './StructuredQuestion.css';
 import { useLanguage } from '../contexts/LanguageContext';
 import DragDropAnswers from './DragDropAnswers';
 import QuestionImage from './QuestionImage';
+import QuestionPrompt from './QuestionPrompt';
+import { questionText } from '../utils/questionText';
 
-const { Title, Text, Paragraph } = Typography;
+const { Text, Paragraph } = Typography;
 
 export default function StructuredQuestion({
   data,
@@ -66,11 +68,13 @@ export default function StructuredQuestion({
 
   return (
     <Card className="quiz-question-card structured-question">
-      <Title level={2} className="question-title">
-        {questionType(data) === 'dropdown'
-          ? data.question.replace(/\n\s*Select\s*$/i, '')
-          : data.question}
-      </Title>
+      <QuestionPrompt
+        text={
+          questionType(data) === 'dropdown'
+            ? questionText(data).replace(/\n\s*Select\s*$/i, '')
+            : questionText(data)
+        }
+      />
       {data.imageUrl?.trim() && (
         <QuestionImage
           key={JSON.stringify([data.id, data.imageUrl])}
