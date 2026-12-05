@@ -471,7 +471,7 @@ summary:focus-visible {
   .quiz-question-card > .ant-card-body {
     padding: 18px 16px;
   }
-  .question-title.ant-typography {
+  .question-heading.ant-typography {
     font-size: 18px;
   }
   .question-option.ant-radio-wrapper,

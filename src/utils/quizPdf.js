@@ -1,4 +1,5 @@
 import { findQuiz } from '../data/quizzes.js';
+import { questionText } from './questionText.js';
 import {
   validateQuizQuestions,
   isStructuredQuestion,
@@ -81,7 +82,7 @@ export function projectQuizPdf(quiz, uid, access) {
       : null;
     return {
       id: String(q.id),
-      stem: q.question,
+      stem: questionText(q),
       instruction: q.instruction || '',
       template: q.template || '',
       imageUrl: q.imageUrl?.trim() || '',
