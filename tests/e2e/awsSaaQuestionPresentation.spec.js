@@ -65,7 +65,7 @@ test('the practice deep link, keyboard answer, reload and clipboard retain the o
   await page.goto('./#/quiz/aws-saa/practice?question=360');
   await verifyPersonaQuestion(page);
   const card = page.locator('.quiz-question-card');
-  const choice = card.getByRole('radio', { name: 'A. ' + roles.options.A, exact: true });
+  const choice = card.getByRole('radio', { name: /Create IAM roles for each user persona/ });
   await choice.focus();
   await page.keyboard.press('Space');
   await expect(choice).toBeChecked();
