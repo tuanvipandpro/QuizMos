@@ -1,0 +1,173 @@
+{
+  "1": {
+    "fingerprint": "525:78f7b8e9",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Your organization is implementing"
+      },
+      {
+        "kind": "list",
+        "start": "personalization of the order",
+        "items": [
+          "personalization of the order",
+          "verification of the correctness of the order",
+          "real-time order tracking",
+          "view order history"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "Management decided to test"
+      },
+      {
+        "kind": "prompt",
+        "start": "Consider the following four checklists."
+      }
+    ]
+  },
+  "4": {
+    "fingerprint": "610:5619004e",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A system takes as input"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The system returns temperature change information"
+      },
+      {
+        "kind": "list",
+        "start": "• IF T1 = T2",
+        "items": ["• IF T1 = T2", "• IF T1 ≠ T2"]
+      },
+      {
+        "kind": "paragraph",
+        "start": "You use domain-based testing"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which set of test points"
+      }
+    ]
+  },
+  "24": {
+    "fingerprint": "948:c9494505",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A route-finding application"
+      },
+      {
+        "kind": "paragraph",
+        "start": "You want to test the correctness"
+      },
+      {
+        "kind": "paragraph",
+        "start": "MR1: for a given route"
+      },
+      {
+        "kind": "paragraph",
+        "start": "MR2: for a given map"
+      },
+      {
+        "kind": "paragraph",
+        "start": "You have two source test cases:"
+      },
+      {
+        "kind": "paragraph",
+        "start": "TC1: Start: P1"
+      },
+      {
+        "kind": "paragraph",
+        "start": "TC2: Start: P2"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which test case reveals"
+      }
+    ]
+  },
+  "26": {
+    "fingerprint": "1079:412b122a",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A technology company called TechSoft"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Due to the many possible combinations"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Tech Soft has software"
+      },
+      {
+        "kind": "paragraph",
+        "start": "As a test analyst"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which TWO pieces of information"
+      }
+    ]
+  },
+  "29": {
+    "fingerprint": "1288:dd4d2d50",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "BeRich company is preparing"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The team responsible for the project"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Each department looks at the app"
+      },
+      {
+        "kind": "list",
+        "start": "For the marketing department",
+        "items": [
+          "For the marketing department",
+          "The system architecture team focuses",
+          "On the other hand, testers are focused",
+          "In contrast, UX specialists focus"
+        ]
+      },
+      {
+        "kind": "prompt",
+        "start": "What type of review applied"
+      }
+    ]
+  },
+  "31": {
+    "fingerprint": "1130:8da778ad",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "You are a test analyst"
+      },
+      {
+        "kind": "paragraph",
+        "start": "In a conversation with the system architect"
+      },
+      {
+        "kind": "paragraph",
+        "start": "When you talk to air traffic controllers"
+      },
+      {
+        "kind": "paragraph",
+        "start": "For example, when weather conditions change"
+      },
+      {
+        "kind": "prompt",
+        "start": "Based on this scenario, which TWO test techniques"
+      }
+    ]
+  }
+}
