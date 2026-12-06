@@ -232,6 +232,7 @@ export default function PracticeMode({
           )}
           <Question
             data={question}
+            publicBankId={currentSource?.kind === 'bank' ? currentSource.id : undefined}
             question={question.question}
             imageUrl={question.imageUrl}
             options={question.options}
