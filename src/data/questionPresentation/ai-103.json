@@ -1,0 +1,2374 @@
+{
+  "ai-103-1": {
+    "fingerprint": "6660:d5448d1c",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question 1"
+      },
+      {
+        "kind": "paragraph",
+        "start": "This is a case study. Case studies"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer the case study questions, you"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To start the case study, select the"
+      },
+      {
+        "kind": "heading",
+        "start": "Overview - Company Information"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso, Ltd is a multinational retail company"
+      },
+      {
+        "kind": "heading",
+        "start": "Existing Environment - Identity Environment"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso uses Microsoft Entra ID for identity"
+      },
+      {
+        "kind": "heading",
+        "start": "Generative Environment"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso has a Microsoft Foundry deployment that"
+      },
+      {
+        "kind": "heading",
+        "start": "Project1\n"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 contains a customer support agent named"
+      },
+      {
+        "kind": "heading",
+        "start": "Project2\n"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project2 contains a deployed video generation model."
+      },
+      {
+        "kind": "heading",
+        "start": "Data Environment"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso stores product-related information in Azure resources"
+      },
+      {
+        "kind": "heading",
+        "start": "Problem Statements"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 has only general knowledge of the",
+        "items": [
+          "Agent1 has only general knowledge of the",
+          "A recent chat interaction with Agent1 was",
+          "Agent1 does NOT use the detailed product",
+          "The finance department reports that vendor invoices"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Requirements - Planned Changes"
+      },
+      {
+        "kind": "list",
+        "start": "Contoso plans to implement a solution for",
+        "items": [
+          "Contoso plans to implement a solution for",
+          "Contoso will update the base model deployment",
+          "Agent1 must retrieve and use detailed product",
+          "An indexing solution must enable Agent1 to",
+          "The video creation solution must be completed."
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Technical Requirements"
+      },
+      {
+        "kind": "list",
+        "start": "The model deployment used by Agent1 must",
+        "items": [
+          "The model deployment used by Agent1 must",
+          "Product sheets must be processed by an",
+          "Responses generated using product sheet information must",
+          "Agent1 must answer natural-language questions about product",
+          "The model version used by Agent1 must",
+          "Data processed by the model must remain"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Security and Compliance Requirements"
+      },
+      {
+        "kind": "list",
+        "start": "API keys must NOT be used to",
+        "items": [
+          "API keys must NOT be used to",
+          "Access to Azure resources must follow least",
+          "Developers must authenticate to Microsoft Foundry resources",
+          "Access to Project1 must be assigned to",
+          "Agent1 must never reveal customer information, even",
+          "Product sheets might contain images with embedded"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Business Requirements"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Users interacting with Agent1 must have a"
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to configure the model deployment"
+      },
+      {
+        "kind": "prompt",
+        "start": "What should you configure? To answer, select"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer, select the appropriate options in"
+      }
+    ],
+    "context": {
+      "title": "Contoso",
+      "until": "Technical Requirements"
+    }
+  },
+  "ai-103-2": {
+    "fingerprint": "7302:ad812825",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question 2"
+      },
+      {
+        "kind": "paragraph",
+        "start": "This is a case study. Case studies"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer the case study questions, you"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A Review Screen will appear at the"
+      },
+      {
+        "kind": "heading",
+        "start": "To start the case study -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To display the first question in this"
+      },
+      {
+        "kind": "heading",
+        "start": "Overview -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso, Ltd is a multinational retail company"
+      },
+      {
+        "kind": "heading",
+        "start": "Existing Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso uses Microsoft Entra ID for identity"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso recently formed a new AI engineering"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The team collaborates with solution architects, DevOps"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso also has a team named Agent1Test"
+      },
+      {
+        "kind": "heading",
+        "start": "Generative Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso has a Microsoft Foundry deployment that"
+      },
+      {
+        "kind": "heading",
+        "start": "Project1 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 contains a customer support agent named"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 has the following configurations:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 uses a base model deployment.",
+        "items": [
+          "Agent1 uses a base model deployment.",
+          "A safety evaluation pipeline is NOT enabled.",
+          "Tool invocation approval workflows are NOT enabled.",
+          "Conversation memory constraints are NOT configured."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 interacts with customers by using digital"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 is deployed to an Azure region"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1Dev Team will use Project1 to optimize"
+      },
+      {
+        "kind": "heading",
+        "start": "Project2 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project2 contains a deployed video generation model."
+      },
+      {
+        "kind": "paragraph",
+        "start": "Development of the solution is incomplete."
+      },
+      {
+        "kind": "heading",
+        "start": "Data Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso stores product-related information in Azure resources"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The Azure environment contains an Azure Blob"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The product sheets include specifications, feature descriptions,"
+      },
+      {
+        "kind": "heading",
+        "start": "Problem Statements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following issues:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 has only general knowledge of the",
+        "items": [
+          "Agent1 has only general knowledge of the",
+          "A recent chat interaction with Agent1 was",
+          "Agent1 does NOT use the detailed product",
+          "The finance department at Contoso reports that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Requirements -\nP"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso plans to implement the following changes:"
+      },
+      {
+        "kind": "list",
+        "start": "Implement a solution for Project1 that analyzes",
+        "items": [
+          "Implement a solution for Project1 that analyzes",
+          "Update the base model deployment used by",
+          "Enable Agent1 to retrieve and use the",
+          "Implement an indexing solution for the product",
+          "Complete the development of the video creation"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Technical Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following technical requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "The model deployment used by Agent1 must",
+        "items": [
+          "The model deployment used by Agent1 must",
+          "The product sheets must be processed by",
+          "Responses generated by using the product sheet",
+          "Agent1 must be able to use the",
+          "The model version used by Agent1 must",
+          "The data processed by the model must"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Security and Compliance Requirements"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following security and compliance"
+      },
+      {
+        "kind": "list",
+        "start": "API keys must NOT be used to",
+        "items": [
+          "API keys must NOT be used to",
+          "Access to the Azure resources must follow",
+          "The developers at Contoso must authenticate to",
+          "Access to Project1 must be assigned to the members of Agent1D",
+          "Access to Project1 must be assigned to the members of Agent1T",
+          "Agent1 must never reveal customer information, even",
+          "The product sheets might contain images that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Business Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following business requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "Users that interact with Agent1 must have",
+        "items": [
+          "Users that interact with Agent1 must have",
+          "Agent1 must answer questions only about the"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to configure Agent1 to meet"
+      },
+      {
+        "kind": "prompt",
+        "start": "What should you use?"
+      }
+    ],
+    "context": {
+      "title": "Contoso",
+      "until": "Security and Compliance Requirements"
+    }
+  },
+  "ai-103-8": {
+    "fingerprint": "1323:1474c08b",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question 8"
+      },
+      {
+        "kind": "paragraph",
+        "start": "You have a Microsoft Foundry project that"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The agent uploads user-provided screenshots to Azure"
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to use image moderation during"
+      },
+      {
+        "kind": "paragraph",
+        "start": "What should you configure for Content Safety?"
+      },
+      {
+        "kind": "paragraph",
+        "start": "NOTE: Each correct selection is worth one"
+      },
+      {
+        "kind": "heading",
+        "start": "Guardrails options:"
+      },
+      {
+        "kind": "list",
+        "start": "Select Tool call and set Action to",
+        "items": [
+          "Select Tool call and set Action to",
+          "Select User input and Output and set",
+          "Select User input and Tool response and",
+          "Select User input, Output, Tool response, and"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Storage access options:"
+      },
+      {
+        "kind": "list",
+        "start": "Storage account access keys",
+        "items": [
+          "Storage account access keys",
+          "A user-assigned identity that is assigned the",
+          "A system-assigned managed identity that is assigned the Storage Blob Data R",
+          "A system-assigned managed identity that is assigned the Storage Blob Data C"
+        ]
+      },
+      {
+        "kind": "prompt",
+        "start": "Select the correct Guardrails/Storage access configuration combination."
+      }
+    ]
+  },
+  "ai-103-27": {
+    "fingerprint": "7443:23e0b2d5",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question: 27"
+      },
+      {
+        "kind": "paragraph",
+        "start": "This is a case study. Case studies"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer the case study questions, you"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A Review Screen will appear at the"
+      },
+      {
+        "kind": "heading",
+        "start": "To start the case study -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To display the first question in this"
+      },
+      {
+        "kind": "heading",
+        "start": "Overview -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso, Ltd is a multinational retail company"
+      },
+      {
+        "kind": "heading",
+        "start": "Existing Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso uses Microsoft Entra ID for identity"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso recently formed a new AI engineering"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The team collaborates with solution architects, DevOps"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso also has a team named Agent1Test"
+      },
+      {
+        "kind": "heading",
+        "start": "Generative Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso has a Microsoft Foundry deployment that"
+      },
+      {
+        "kind": "heading",
+        "start": "Project1 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 contains a customer support agent named"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 has the following configurations:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 uses a base model deployment.",
+        "items": [
+          "Agent1 uses a base model deployment.",
+          "A safety evaluation pipeline is NOT enabled.",
+          "Tool invocation approval workflows are NOT enabled.",
+          "Conversation memory constraints are NOT configured."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 interacts with customers by using digital"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 is deployed to an Azure region"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1Dev Team will use Project1 to optimize"
+      },
+      {
+        "kind": "heading",
+        "start": "Project2 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project2 contains a deployed video generation model."
+      },
+      {
+        "kind": "paragraph",
+        "start": "Development of the solution is incomplete."
+      },
+      {
+        "kind": "heading",
+        "start": "Data Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso stores product-related information in Azure resources"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The Azure environment contains an Azure Blob"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The product sheets include specifications, feature descriptions,"
+      },
+      {
+        "kind": "heading",
+        "start": "Problem Statements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following issues:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 has only general knowledge of the",
+        "items": [
+          "Agent1 has only general knowledge of the",
+          "A recent chat interaction with Agent1 was",
+          "Agent1 does NOT use the detailed product",
+          "The finance department at Contoso reports that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Requirements -\nP"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso plans to implement the following changes:"
+      },
+      {
+        "kind": "list",
+        "start": "Implement a solution for Project1 that analyzes",
+        "items": [
+          "Implement a solution for Project1 that analyzes",
+          "Update the base model deployment used by",
+          "Enable Agent1 to retrieve and use the",
+          "Implement an indexing solution for the product",
+          "Complete the development of the video creation"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Technical Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following technical requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "The model deployment used by Agent1 must",
+        "items": [
+          "The model deployment used by Agent1 must",
+          "The product sheets must be processed by",
+          "Responses generated by using the product sheet",
+          "Agent1 must be able to use the",
+          "The model version used by Agent1 must",
+          "The data processed by the model must"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Security and Compliance Requirements"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following security and compliance"
+      },
+      {
+        "kind": "list",
+        "start": "API keys must NOT be used to",
+        "items": [
+          "API keys must NOT be used to",
+          "Access to the Azure resources must follow",
+          "The developers at Contoso must authenticate to",
+          "Access to Project1 must be assigned to the members of Agent1D",
+          "Access to Project1 must be assigned to the members of Agent1T",
+          "Agent1 must never reveal customer information, even",
+          "The product sheets might contain images that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Business Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following business requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "Users that interact with Agent1 must have",
+        "items": [
+          "Users that interact with Agent1 must have",
+          "Agent1 must answer questions only about the"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to recommend a solution to"
+      },
+      {
+        "kind": "prompt",
+        "start": "What should you include in the recommendation?"
+      }
+    ],
+    "context": {
+      "title": "Contoso",
+      "until": "Technical Requirements -"
+    }
+  },
+  "ai-103-28": {
+    "fingerprint": "7365:f9215b9a",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question: 28"
+      },
+      {
+        "kind": "paragraph",
+        "start": "This is a case study. Case studies"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer the case study questions, you"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A Review Screen will appear at the"
+      },
+      {
+        "kind": "heading",
+        "start": "To start the case study -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To display the first question in this"
+      },
+      {
+        "kind": "heading",
+        "start": "Overview -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso, Ltd is a multinational retail company"
+      },
+      {
+        "kind": "heading",
+        "start": "Existing Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso uses Microsoft Entra ID for identity"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso recently formed a new AI engineering"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The team collaborates with solution architects, DevOps"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso also has a team named Agent1Test"
+      },
+      {
+        "kind": "heading",
+        "start": "Generative Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso has a Microsoft Foundry deployment that"
+      },
+      {
+        "kind": "heading",
+        "start": "Project1 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 contains a customer support agent named"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 has the following configurations:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 uses a base model deployment.",
+        "items": [
+          "Agent1 uses a base model deployment.",
+          "A safety evaluation pipeline is NOT enabled.",
+          "Tool invocation approval workflows are NOT enabled.",
+          "Conversation memory constraints are NOT configured."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 interacts with customers by using digital"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 is deployed to an Azure region"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1Dev Team will use Project1 to optimize"
+      },
+      {
+        "kind": "heading",
+        "start": "Project2 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project2 contains a deployed video generation model."
+      },
+      {
+        "kind": "paragraph",
+        "start": "Development of the solution is incomplete."
+      },
+      {
+        "kind": "heading",
+        "start": "Data Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso stores product-related information in Azure resources"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The Azure environment contains an Azure Blob"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The product sheets include specifications, feature descriptions,"
+      },
+      {
+        "kind": "heading",
+        "start": "Problem Statements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following issues:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 has only general knowledge of the",
+        "items": [
+          "Agent1 has only general knowledge of the",
+          "A recent chat interaction with Agent1 was",
+          "Agent1 does NOT use the detailed product",
+          "The finance department at Contoso reports that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Requirements -\nP"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso plans to implement the following changes:"
+      },
+      {
+        "kind": "list",
+        "start": "Implement a solution for Project1 that analyzes",
+        "items": [
+          "Implement a solution for Project1 that analyzes",
+          "Update the base model deployment used by",
+          "Enable Agent1 to retrieve and use the",
+          "Implement an indexing solution for the product",
+          "Complete the development of the video creation"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Technical Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following technical requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "The model deployment used by Agent1 must",
+        "items": [
+          "The model deployment used by Agent1 must",
+          "The product sheets must be processed by",
+          "Responses generated by using the product sheet",
+          "Agent1 must be able to use the",
+          "The model version used by Agent1 must",
+          "The data processed by the model must"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Security and Compliance Requirements"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following security and compliance"
+      },
+      {
+        "kind": "list",
+        "start": "API keys must NOT be used to",
+        "items": [
+          "API keys must NOT be used to",
+          "Access to the Azure resources must follow",
+          "The developers at Contoso must authenticate to",
+          "Access to Project1 must be assigned to the members of Agent1D",
+          "Access to Project1 must be assigned to the members of Agent1T",
+          "Agent1 must never reveal customer information, even",
+          "The product sheets might contain images that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Business Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following business requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "Users that interact with Agent1 must have",
+        "items": [
+          "Users that interact with Agent1 must have",
+          "Agent1 must answer questions only about the"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to configure Agent1 to answer"
+      },
+      {
+        "kind": "prompt",
+        "start": "What should you do?"
+      }
+    ],
+    "context": {
+      "title": "Contoso",
+      "until": "Business Requirements -"
+    }
+  },
+  "ai-103-54": {
+    "fingerprint": "767:ef49797f",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question 54"
+      },
+      {
+        "kind": "paragraph",
+        "start": "You have a Microsoft Foundry project that"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The agent uses a knowledge source built"
+      },
+      {
+        "kind": "paragraph",
+        "start": "You have an ingestion job that extracts"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Users frequently ask questions that require the"
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to configure an ingestion job"
+      },
+      {
+        "kind": "prompt",
+        "start": "How should you configure the ingestion job?"
+      }
+    ]
+  },
+  "ai-103-56": {
+    "fingerprint": "7360:d28e4b61",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question: 56"
+      },
+      {
+        "kind": "paragraph",
+        "start": "This is a case study. Case studies"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer the case study questions, you"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A Review Screen will appear at the"
+      },
+      {
+        "kind": "heading",
+        "start": "To start the case study -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To display the first question in this"
+      },
+      {
+        "kind": "heading",
+        "start": "Overview -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso, Ltd is a multinational retail company"
+      },
+      {
+        "kind": "heading",
+        "start": "Existing Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso uses Microsoft Entra ID for identity"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso recently formed a new AI engineering"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The team collaborates with solution architects, DevOps"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso also has a team named Agent1Test"
+      },
+      {
+        "kind": "heading",
+        "start": "Generative Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso has a Microsoft Foundry deployment that"
+      },
+      {
+        "kind": "heading",
+        "start": "Project1 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 contains a customer support agent named"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 has the following configurations:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 uses a base model deployment.",
+        "items": [
+          "Agent1 uses a base model deployment.",
+          "A safety evaluation pipeline is NOT enabled.",
+          "Tool invocation approval workflows are NOT enabled.",
+          "Conversation memory constraints are NOT configured."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 interacts with customers by using digital"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 is deployed to an Azure region"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1Dev Team will use Project1 to optimize"
+      },
+      {
+        "kind": "heading",
+        "start": "Project2 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project2 contains a deployed video generation model."
+      },
+      {
+        "kind": "paragraph",
+        "start": "Development of the solution is incomplete."
+      },
+      {
+        "kind": "heading",
+        "start": "Data Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso stores product-related information in Azure resources"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The Azure environment contains an Azure Blob"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The product sheets include specifications, feature descriptions,"
+      },
+      {
+        "kind": "heading",
+        "start": "Problem Statements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following issues:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 has only general knowledge of the",
+        "items": [
+          "Agent1 has only general knowledge of the",
+          "A recent chat interaction with Agent1 was",
+          "Agent1 does NOT use the detailed product"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "The finance department at Contoso reports that"
+      },
+      {
+        "kind": "heading",
+        "start": "Requirements -\nP"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso plans to implement the following changes:"
+      },
+      {
+        "kind": "list",
+        "start": "Implement a solution for Project1 that analyzes",
+        "items": [
+          "Implement a solution for Project1 that analyzes",
+          "Update the base model deployment used by",
+          "Enable Agent1 to retrieve and use the",
+          "Implement an indexing solution for the product",
+          "Complete the development of the video creation"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Technical Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following technical requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "The model deployment used by Agent1 must",
+        "items": [
+          "The model deployment used by Agent1 must",
+          "The product sheets must be processed by",
+          "Responses generated by using the product sheet",
+          "Agent1 must be able to use the",
+          "The model version used by Agent1 must",
+          "The data processed by the model must"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Security and Compliance Requirements"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following security and compliance"
+      },
+      {
+        "kind": "list",
+        "start": "API keys must NOT be used to",
+        "items": [
+          "API keys must NOT be used to",
+          "Access to the Azure resources must follow",
+          "The developers at Contoso must authenticate to",
+          "Access to Project1 must be assigned to the members of Agent1D",
+          "Access to Project1 must be assigned to the members of Agent1T",
+          "Agent1 must never reveal customer information, even",
+          "The product sheets might contain images that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Business Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following business requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "Users that interact with Agent1 must have",
+        "items": [
+          "Users that interact with Agent1 must have",
+          "Agent1 must answer questions only about the"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to recommend an invoice review"
+      },
+      {
+        "kind": "prompt",
+        "start": "What should you include in the recommendation?"
+      }
+    ],
+    "context": {
+      "title": "Contoso",
+      "until": "The finance department at Contoso reports that"
+    }
+  },
+  "ai-103-61": {
+    "fingerprint": "7508:ff445650",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question: 61"
+      },
+      {
+        "kind": "paragraph",
+        "start": "This is a case study. Case studies"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer the case study questions, you"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A Review Screen will appear at the"
+      },
+      {
+        "kind": "heading",
+        "start": "To start the case study -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To display the first question in this"
+      },
+      {
+        "kind": "heading",
+        "start": "Overview -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso, Ltd is a multinational retail company"
+      },
+      {
+        "kind": "heading",
+        "start": "Existing Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso uses Microsoft Entra ID for identity"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso recently formed a new AI engineering"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The team collaborates with solution architects, DevOps"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso also has a team named Agent1Test"
+      },
+      {
+        "kind": "heading",
+        "start": "Generative Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso has a Microsoft Foundry deployment that"
+      },
+      {
+        "kind": "heading",
+        "start": "Project1 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 contains a customer support agent named"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 has the following configurations:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 uses a base model deployment.",
+        "items": [
+          "Agent1 uses a base model deployment.",
+          "A safety evaluation pipeline is NOT enabled.",
+          "Tool invocation approval workflows are NOT enabled.",
+          "Conversation memory constraints are NOT configured."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 interacts with customers by using digital"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 is deployed to an Azure region"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1Dev Team will use Project1 to optimize"
+      },
+      {
+        "kind": "heading",
+        "start": "Project2 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project2 contains a deployed video generation model."
+      },
+      {
+        "kind": "paragraph",
+        "start": "Development of the solution is incomplete."
+      },
+      {
+        "kind": "heading",
+        "start": "Data Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso stores product-related information in Azure resources"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The Azure environment contains an Azure Blob"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The product sheets include specifications, feature descriptions,"
+      },
+      {
+        "kind": "heading",
+        "start": "Problem Statements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following issues:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 has only general knowledge of the",
+        "items": [
+          "Agent1 has only general knowledge of the",
+          "A recent chat interaction with Agent1 was",
+          "Agent1 does NOT use the detailed product",
+          "The finance department at Contoso reports that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Requirements -\nP"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso plans to implement the following changes:"
+      },
+      {
+        "kind": "list",
+        "start": "Implement a solution for Project1 that analyzes",
+        "items": [
+          "Implement a solution for Project1 that analyzes",
+          "Update the base model deployment used by",
+          "Enable Agent1 to retrieve and use the",
+          "Implement an indexing solution for the product",
+          "Complete the development of the video creation"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Technical Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following technical requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "The model deployment used by Agent1 must",
+        "items": [
+          "The model deployment used by Agent1 must",
+          "The product sheets must be processed by",
+          "Responses generated by using the product sheet",
+          "Agent1 must be able to use the",
+          "The model version used by Agent1 must",
+          "The data processed by the model must"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Security and Compliance Requirements"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following security and compliance"
+      },
+      {
+        "kind": "list",
+        "start": "API keys must NOT be used to",
+        "items": [
+          "API keys must NOT be used to",
+          "Access to the Azure resources must follow",
+          "The developers at Contoso must authenticate to",
+          "Access to Project1 must be assigned to the members of Agent1D",
+          "Access to Project1 must be assigned to the members of Agent1T",
+          "Agent1 must never reveal customer information, even",
+          "The product sheets might contain images that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Business Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following business requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "Users that interact with Agent1 must have",
+        "items": [
+          "Users that interact with Agent1 must have",
+          "Agent1 must answer questions only about the"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to configure an indexing pipeline"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which two built-in skills should you use?"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Each correct answer presents part of the"
+      },
+      {
+        "kind": "paragraph",
+        "start": "NOTE: Each correct selection is worth one"
+      }
+    ],
+    "context": {
+      "title": "Contoso",
+      "until": "Technical Requirements -"
+    }
+  },
+  "ai-103-62": {
+    "fingerprint": "7404:3ec81375",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question: 62"
+      },
+      {
+        "kind": "paragraph",
+        "start": "This is a case study. Case studies"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer the case study questions, you"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A Review Screen will appear at the"
+      },
+      {
+        "kind": "heading",
+        "start": "To start the case study -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To display the first question in this"
+      },
+      {
+        "kind": "heading",
+        "start": "Overview -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso, Ltd is a multinational retail company"
+      },
+      {
+        "kind": "heading",
+        "start": "Existing Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso uses Microsoft Entra ID for identity"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso recently formed a new AI engineering"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The team collaborates with solution architects, DevOps"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso also has a team named Agent1Test"
+      },
+      {
+        "kind": "heading",
+        "start": "Generative Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso has a Microsoft Foundry deployment that"
+      },
+      {
+        "kind": "heading",
+        "start": "Project1 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 contains a customer support agent named"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 has the following configurations:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 uses a base model deployment.",
+        "items": [
+          "Agent1 uses a base model deployment.",
+          "A safety evaluation pipeline is NOT enabled.",
+          "Tool invocation approval workflows are NOT enabled.",
+          "Conversation memory constraints are NOT configured."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 interacts with customers by using digital"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 is deployed to an Azure region"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1Dev Team will use Project1 to optimize"
+      },
+      {
+        "kind": "heading",
+        "start": "Project2 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project2 contains a deployed video generation model."
+      },
+      {
+        "kind": "paragraph",
+        "start": "Development of the solution is incomplete."
+      },
+      {
+        "kind": "heading",
+        "start": "Data Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso stores product-related information in Azure resources"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The Azure environment contains an Azure Blob"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The product sheets include specifications, feature descriptions,"
+      },
+      {
+        "kind": "heading",
+        "start": "Problem Statements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following issues:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 has only general knowledge of the",
+        "items": [
+          "Agent1 has only general knowledge of the",
+          "A recent chat interaction with Agent1 was",
+          "Agent1 does NOT use the detailed product",
+          "The finance department at Contoso reports that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Requirements -\nP"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso plans to implement the following changes:"
+      },
+      {
+        "kind": "list",
+        "start": "Implement a solution for Project1 that analyzes",
+        "items": [
+          "Implement a solution for Project1 that analyzes",
+          "Update the base model deployment used by",
+          "Enable Agent1 to retrieve and use the",
+          "Implement an indexing solution for the product",
+          "Complete the development of the video creation"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Technical Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following technical requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "The model deployment used by Agent1 must",
+        "items": [
+          "The model deployment used by Agent1 must",
+          "The product sheets must be processed by",
+          "Responses generated by using the product sheet",
+          "Agent1 must be able to use the",
+          "The model version used by Agent1 must",
+          "The data processed by the model must"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Security and Compliance Requirements"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following security and compliance"
+      },
+      {
+        "kind": "list",
+        "start": "API keys must NOT be used to",
+        "items": [
+          "API keys must NOT be used to",
+          "Access to the Azure resources must follow",
+          "The developers at Contoso must authenticate to",
+          "Access to Project1 must be assigned to the members of Agent1D",
+          "Access to Project1 must be assigned to the members of Agent1T",
+          "Agent1 must never reveal customer information, even",
+          "The product sheets might contain images that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Business Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following business requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "Users that interact with Agent1 must have",
+        "items": [
+          "Users that interact with Agent1 must have",
+          "Agent1 must answer questions only about the"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to recommend a solution to"
+      },
+      {
+        "kind": "prompt",
+        "start": "What should you include in the recommendation?"
+      }
+    ],
+    "context": {
+      "title": "Contoso",
+      "until": "Requirements -\nP"
+    }
+  },
+  "ai-103-66": {
+    "fingerprint": "7487:a4803a6e",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question: 66"
+      },
+      {
+        "kind": "paragraph",
+        "start": "This is a case study. Case studies"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer the case study questions, you"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A Review Screen will appear at the"
+      },
+      {
+        "kind": "heading",
+        "start": "To start the case study -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To display the first question in this"
+      },
+      {
+        "kind": "heading",
+        "start": "Overview -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso, Ltd is a multinational retail company"
+      },
+      {
+        "kind": "heading",
+        "start": "Existing Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso uses Microsoft Entra ID for identity"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso recently formed a new AI engineering"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The team collaborates with solution architects, DevOps"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso also has a team named Agent1Test"
+      },
+      {
+        "kind": "heading",
+        "start": "Generative Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso has a Microsoft Foundry deployment that"
+      },
+      {
+        "kind": "heading",
+        "start": "Project1 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 contains a customer support agent named"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 has the following configurations:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 uses a base model deployment.",
+        "items": [
+          "Agent1 uses a base model deployment.",
+          "A safety evaluation pipeline is NOT enabled.",
+          "Tool invocation approval workflows are NOT enabled.",
+          "Conversation memory constraints are NOT configured."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 interacts with customers by using digital"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 is deployed to an Azure region"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1Dev Team will use Project1 to optimize"
+      },
+      {
+        "kind": "heading",
+        "start": "Project2 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project2 contains a deployed video generation model."
+      },
+      {
+        "kind": "paragraph",
+        "start": "Development of the solution is incomplete."
+      },
+      {
+        "kind": "heading",
+        "start": "Data Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso stores product-related information in Azure resources"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The Azure environment contains an Azure Blob"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The product sheets include specifications, feature descriptions,"
+      },
+      {
+        "kind": "heading",
+        "start": "Problem Statements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following issues:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 has only general knowledge of the",
+        "items": [
+          "Agent1 has only general knowledge of the",
+          "A recent chat interaction with Agent1 was",
+          "Agent1 does NOT use the detailed product",
+          "The finance department at Contoso reports that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Requirements -\nP"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso plans to implement the following changes:"
+      },
+      {
+        "kind": "list",
+        "start": "Implement a solution for Project1 that analyzes",
+        "items": [
+          "Implement a solution for Project1 that analyzes",
+          "Update the base model deployment used by",
+          "Enable Agent1 to retrieve and use the",
+          "Implement an indexing solution for the product",
+          "Complete the development of the video creation"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Technical Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following technical requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "The model deployment used by Agent1 must",
+        "items": [
+          "The model deployment used by Agent1 must",
+          "The product sheets must be processed by",
+          "Responses generated by using the product sheet",
+          "Agent1 must be able to use the",
+          "The model version used by Agent1 must",
+          "The data processed by the model must"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Security and Compliance Requirements"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following security and compliance"
+      },
+      {
+        "kind": "list",
+        "start": "API keys must NOT be used to",
+        "items": [
+          "API keys must NOT be used to",
+          "Access to the Azure resources must follow",
+          "The developers at Contoso must authenticate to",
+          "Access to Project1 must be assigned to the members of Agent1D",
+          "Access to Project1 must be assigned to the members of Agent1T",
+          "Agent1 must never reveal customer information, even",
+          "The product sheets might contain images that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Business Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following business requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "Users that interact with Agent1 must have",
+        "items": [
+          "Users that interact with Agent1 must have",
+          "Agent1 must answer questions only about the"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to ensure that the marketing"
+      },
+      {
+        "kind": "prompt",
+        "start": "How should you complete the Python code?"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer, select the appropriate options in"
+      },
+      {
+        "kind": "paragraph",
+        "start": "NOTE: Each correct selection is worth one"
+      }
+    ],
+    "context": {
+      "title": "Contoso",
+      "until": "You need to ensure that the marketing"
+    }
+  },
+  "ai-103-67": {
+    "fingerprint": "7360:822b08d7",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question: 67"
+      },
+      {
+        "kind": "paragraph",
+        "start": "This is a case study. Case studies"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer the case study questions, you"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A Review Screen will appear at the"
+      },
+      {
+        "kind": "heading",
+        "start": "To start the case study -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To display the first question in this"
+      },
+      {
+        "kind": "heading",
+        "start": "Overview -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso, Ltd is a multinational retail company"
+      },
+      {
+        "kind": "heading",
+        "start": "Existing Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso uses Microsoft Entra ID for identity"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso recently formed a new AI engineering"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The team collaborates with solution architects, DevOps"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso also has a team named Agent1Test"
+      },
+      {
+        "kind": "heading",
+        "start": "Generative Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso has a Microsoft Foundry deployment that"
+      },
+      {
+        "kind": "heading",
+        "start": "Project1 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 contains a customer support agent named"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 has the following configurations:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 uses a base model deployment.",
+        "items": [
+          "Agent1 uses a base model deployment.",
+          "A safety evaluation pipeline is NOT enabled.",
+          "Tool invocation approval workflows are NOT enabled.",
+          "Conversation memory constraints are NOT configured."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 interacts with customers by using digital"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 is deployed to an Azure region"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1Dev Team will use Project1 to optimize"
+      },
+      {
+        "kind": "heading",
+        "start": "Project2 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project2 contains a deployed video generation model."
+      },
+      {
+        "kind": "paragraph",
+        "start": "Development of the solution is incomplete."
+      },
+      {
+        "kind": "heading",
+        "start": "Data Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso stores product-related information in Azure resources"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The Azure environment contains an Azure Blob"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The product sheets include specifications, feature descriptions,"
+      },
+      {
+        "kind": "heading",
+        "start": "Problem Statements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following issues:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 has only general knowledge of the",
+        "items": [
+          "Agent1 has only general knowledge of the",
+          "A recent chat interaction with Agent1 was",
+          "Agent1 does NOT use the detailed product",
+          "The finance department at Contoso reports that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Requirements -\nP"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso plans to implement the following changes:"
+      },
+      {
+        "kind": "list",
+        "start": "Implement a solution for Project1 that analyzes",
+        "items": [
+          "Implement a solution for Project1 that analyzes",
+          "Update the base model deployment used by",
+          "Enable Agent1 to retrieve and use the",
+          "Implement an indexing solution for the product",
+          "Complete the development of the video creation"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Technical Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following technical requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "The model deployment used by Agent1 must",
+        "items": [
+          "The model deployment used by Agent1 must",
+          "The product sheets must be processed by",
+          "Responses generated by using the product sheet",
+          "Agent1 must be able to use the",
+          "The model version used by Agent1 must",
+          "The data processed by the model must"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Security and Compliance Requirements"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following security and compliance"
+      },
+      {
+        "kind": "list",
+        "start": "API keys must NOT be used to",
+        "items": [
+          "API keys must NOT be used to",
+          "Access to the Azure resources must follow",
+          "The developers at Contoso must authenticate to",
+          "Access to Project1 must be assigned to the members of Agent1D",
+          "Access to Project1 must be assigned to the members of Agent1T",
+          "Agent1 must never reveal customer information, even",
+          "The product sheets might contain images that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Business Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following business requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "Users that interact with Agent1 must have",
+        "items": [
+          "Users that interact with Agent1 must have",
+          "Agent1 must answer questions only about the"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to configure personalized user interactions"
+      },
+      {
+        "kind": "prompt",
+        "start": "What should you include in the solution?"
+      }
+    ],
+    "context": {
+      "title": "Contoso",
+      "until": "Business Requirements -"
+    }
+  },
+  "ai-103-68": {
+    "fingerprint": "7500:eab5ed3e",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "Question: 68"
+      },
+      {
+        "kind": "paragraph",
+        "start": "This is a case study. Case studies"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer the case study questions, you"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A Review Screen will appear at the"
+      },
+      {
+        "kind": "heading",
+        "start": "To start the case study -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To display the first question in this"
+      },
+      {
+        "kind": "heading",
+        "start": "Overview -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso, Ltd is a multinational retail company"
+      },
+      {
+        "kind": "heading",
+        "start": "Existing Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso uses Microsoft Entra ID for identity"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso recently formed a new AI engineering"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The team collaborates with solution architects, DevOps"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso also has a team named Agent1Test"
+      },
+      {
+        "kind": "heading",
+        "start": "Generative Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso has a Microsoft Foundry deployment that"
+      },
+      {
+        "kind": "heading",
+        "start": "Project1 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 contains a customer support agent named"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 has the following configurations:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 uses a base model deployment.",
+        "items": [
+          "Agent1 uses a base model deployment.",
+          "A safety evaluation pipeline is NOT enabled.",
+          "Tool invocation approval workflows are NOT enabled.",
+          "Conversation memory constraints are NOT configured."
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1 interacts with customers by using digital"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project1 is deployed to an Azure region"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Agent1Dev Team will use Project1 to optimize"
+      },
+      {
+        "kind": "heading",
+        "start": "Project2 -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Project2 contains a deployed video generation model."
+      },
+      {
+        "kind": "paragraph",
+        "start": "Development of the solution is incomplete."
+      },
+      {
+        "kind": "heading",
+        "start": "Data Environment -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso stores product-related information in Azure resources"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The Azure environment contains an Azure Blob"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The product sheets include specifications, feature descriptions,"
+      },
+      {
+        "kind": "heading",
+        "start": "Problem Statements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following issues:"
+      },
+      {
+        "kind": "list",
+        "start": "Agent1 has only general knowledge of the",
+        "items": [
+          "Agent1 has only general knowledge of the",
+          "A recent chat interaction with Agent1 was",
+          "Agent1 does NOT use the detailed product",
+          "The finance department at Contoso reports that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Requirements -\nP"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso plans to implement the following changes:"
+      },
+      {
+        "kind": "list",
+        "start": "Implement a solution for Project1 that analyzes",
+        "items": [
+          "Implement a solution for Project1 that analyzes",
+          "Update the base model deployment used by",
+          "Enable Agent1 to retrieve and use the",
+          "Implement an indexing solution for the product",
+          "Complete the development of the video creation"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Technical Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following technical requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "The model deployment used by Agent1 must",
+        "items": [
+          "The model deployment used by Agent1 must",
+          "The product sheets must be processed by",
+          "Responses generated by using the product sheet",
+          "Agent1 must be able to use the",
+          "The model version used by Agent1 must",
+          "The data processed by the model must"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Security and Compliance Requirements"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following security and compliance"
+      },
+      {
+        "kind": "list",
+        "start": "API keys must NOT be used to",
+        "items": [
+          "API keys must NOT be used to",
+          "Access to the Azure resources must follow",
+          "The developers at Contoso must authenticate to",
+          "Access to Project1 must be assigned to the members of Agent1D",
+          "Access to Project1 must be assigned to the members of Agent1T",
+          "Agent1 must never reveal customer information, even",
+          "The product sheets might contain images that"
+        ]
+      },
+      {
+        "kind": "heading",
+        "start": "Business Requirements -"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Contoso identifies the following business requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "Users that interact with Agent1 must have",
+        "items": [
+          "Users that interact with Agent1 must have",
+          "Agent1 must answer questions only about the"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "You need to ensure that Agent1Dev Team"
+      },
+      {
+        "kind": "prompt",
+        "start": "How should you complete the Python code?"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To answer, select the appropriate options in"
+      },
+      {
+        "kind": "paragraph",
+        "start": "NOTE: Each correct selection is worth one"
+      }
+    ],
+    "context": {
+      "title": "Contoso",
+      "until": "Security and Compliance Requirements"
+    }
+  }
+}
