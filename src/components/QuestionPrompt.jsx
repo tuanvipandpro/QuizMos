@@ -34,7 +34,72 @@ function CaseStudy({ content }) {
   );
 }
 
-export default function QuestionPrompt({ text }) {
+function PresentationBlock({ block }) {
+  const { kind, text, items, ordered } = block;
+  switch (kind) {
+    case 'prompt':
+      return (
+        <Typography.Title level={2} className="question-heading">
+          {text}
+        </Typography.Title>
+      );
+    case 'heading':
+      return <h3>{text}</h3>;
+    case 'quote':
+      return <blockquote>{text}</blockquote>;
+    case 'code':
+      return (
+        <pre>
+          <code>{text}</code>
+        </pre>
+      );
+    case 'list': {
+      const List = ordered ? 'ol' : 'ul';
+      const authoredMarkers = items.every((item) =>
+        /^(?:[•●▪■►◦*–—-]\s*|\(?\d+[.)]\s+)/u.test(item)
+      );
+      return (
+        <List
+          role={authoredMarkers ? 'list' : undefined}
+          className={authoredMarkers ? 'question-authored-markers' : undefined}
+        >
+          {items.map((item, index) => (
+            <li key={index}>{item}</li>
+          ))}
+        </List>
+      );
+    }
+    default:
+      return <p>{text}</p>;
+  }
+}
+
+function QuestionPresentation({ presentation, text }) {
+  const { t } = useLanguage();
+  const { context, blocks } = presentation;
+  return (
+    <>
+      {context && (
+        <details className="question-case" key={text}>
+          <summary>{t('Case study: {title}', { title: context.title })}</summary>
+          <div className="question-case-body question-presentation">
+            {context.blocks.map((block, index) => (
+              <PresentationBlock key={index} block={block} />
+            ))}
+          </div>
+        </details>
+      )}
+      <div className="question-title question-setup-text question-presentation">
+        {blocks.map((block, index) => (
+          <PresentationBlock key={index} block={block} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+export default function QuestionPrompt({ text, presentation }) {
+  if (presentation) return <QuestionPresentation text={text} presentation={presentation} />;
   const boundary = text.startsWith('Case study: ') ? text.indexOf(caseQuestionDivider) : -1;
   const prompt = boundary < 0 ? text : text.slice(boundary + caseQuestionDivider.length);
   const blocks = prompt.split(/\r?\n\s*\n/);

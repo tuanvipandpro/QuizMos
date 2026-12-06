@@ -275,6 +275,7 @@ export default function ExamMode({
               )}
               <Question
                 data={question}
+                publicBankId={sourceQuiz?.kind === 'bank' ? sourceQuiz.id : undefined}
                 question={question.question}
                 imageUrl={question.imageUrl}
                 options={question.options}
