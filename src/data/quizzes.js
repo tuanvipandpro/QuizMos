@@ -163,6 +163,15 @@ export const quizzes = [
     code: 'AB-731',
   },
   {
+    id: 'ai-200',
+    name: 'Microsoft Azure AI Cloud Developer Associate (AI-200)',
+    file: 'quiz/Azure/AI-200.json',
+    category: 'Microsoft',
+    difficulty: 'Associate',
+    totalQuestions: 141,
+    code: 'AI-200',
+  },
+  {
     id: 'ai-103',
     name: 'Microsoft Azure AI Apps and Agents Developer Associate (AI-103)',
     file: 'quiz/Azure/AI-103.json',
@@ -172,6 +181,15 @@ export const quizzes = [
     code: 'AI-103',
   },
   {
+    id: 'ai-500',
+    name: 'Microsoft Multi-Agent AI Solutions Expert (AI-500)',
+    file: 'quiz/Azure/AI-500.json',
+    category: 'Microsoft',
+    difficulty: 'Expert',
+    totalQuestions: 98,
+    code: 'AI-500',
+  },
+  {
     id: 'dp-800',
     name: 'Microsoft SQL AI Developer Associate (DP-800)',
     file: 'quiz/Azure/DP-800.json',
@@ -179,6 +197,15 @@ export const quizzes = [
     difficulty: 'Associate',
     totalQuestions: 101,
     code: 'DP-800',
+  },
+  {
+    id: 'ai-300',
+    name: 'Microsoft Machine Learning Operations Engineer Associate (AI-300)',
+    file: 'quiz/Azure/AI-300.json',
+    category: 'Microsoft',
+    difficulty: 'Associate',
+    totalQuestions: 170,
+    code: 'AI-300',
   },
   {
     id: 'aws-saa',
