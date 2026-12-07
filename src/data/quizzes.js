@@ -163,6 +163,15 @@ export const quizzes = [
     code: 'AB-731',
   },
   {
+    id: 'ai-200',
+    name: 'Microsoft Azure AI Cloud Developer Associate (AI-200)',
+    file: 'quiz/Azure/AI-200.json',
+    category: 'Microsoft',
+    difficulty: 'Associate',
+    totalQuestions: 141,
+    code: 'AI-200',
+  },
+  {
     id: 'ai-103',
     name: 'Microsoft Azure AI Apps and Agents Developer Associate (AI-103)',
     file: 'quiz/Azure/AI-103.json',
