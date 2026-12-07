@@ -27,6 +27,9 @@ export const CERTIFICATION_SOURCES = Object.freeze({
   ab100: 'https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-100/',
   ab730: 'https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-730/',
   ab731: 'https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-731/',
+  ai200: 'https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-200',
+  ai200Score:
+    'https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200',
   ai103:
     'https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/',
   dp800:
@@ -162,6 +165,11 @@ export const certificationProfiles = Object.freeze([
     formats: null,
     revision: '2026-11-16',
     reviewedAt: '2026-11-16',
+  }),
+  profile('ai-200', 'AI-200', null, null, 120, scaled(700, 1), ['ai200', 'ai200Score'], {
+    formats: null,
+    revision: '2026-12-07',
+    reviewedAt: '2026-12-07',
   }),
   profile('ai-103', 'AI-103', null, null, 120, scaled(700, 1), ['ai103', 'microsoftScore'], {
     formats: null,
