@@ -27,8 +27,14 @@ export const CERTIFICATION_SOURCES = Object.freeze({
   ab100: 'https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-100/',
   ab730: 'https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-730/',
   ab731: 'https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-731/',
+  ai200: 'https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-200',
+  ai200Score:
+    'https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200',
   ai103:
     'https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/',
+  ai500: 'https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-500/',
+  ai500Score:
+    'https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-500',
   dp800:
     'https://learn.microsoft.com/en-us/credentials/certifications/developing-ai-enabled-database-solutions/',
   dp800Score:
@@ -36,6 +42,10 @@ export const CERTIFICATION_SOURCES = Object.freeze({
   microsoftScore: 'https://learn.microsoft.com/certifications/exam-scoring-reports',
   microsoftFormat:
     'https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience',
+  ai300:
+    'https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/',
+  ai300Score:
+    'https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300',
   saa: 'https://aws.amazon.com/certification/certified-solutions-architect-associate/',
   saaScore:
     'https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html',
@@ -163,13 +173,28 @@ export const certificationProfiles = Object.freeze([
     revision: '2026-11-16',
     reviewedAt: '2026-11-16',
   }),
+  profile('ai-200', 'AI-200', null, null, 120, scaled(700, 1), ['ai200', 'ai200Score'], {
+    formats: null,
+    revision: '2026-12-07',
+    reviewedAt: '2026-12-07',
+  }),
   profile('ai-103', 'AI-103', null, null, 120, scaled(700, 1), ['ai103', 'microsoftScore'], {
     formats: null,
+  }),
+  profile('ai-500', 'AI-500', null, null, null, scaled(700, 1), ['ai500', 'ai500Score'], {
+    formats: null,
+    revision: '2026-12-07',
+    reviewedAt: '2026-12-07',
   }),
   profile('dp-800', 'DP-800', null, null, 120, scaled(700, 1), ['dp800', 'dp800Score'], {
     formats: null,
     revision: '2026-11-26',
     reviewedAt: '2026-11-26',
+  }),
+  profile('ai-300', 'AI-300', null, null, 120, scaled(700, 1), ['ai300', 'ai300Score'], {
+    formats: null,
+    revision: '2026-12-07',
+    reviewedAt: '2026-12-07',
   }),
   profile('aws-saa', 'SAA-C03', 65, 65, 130, scaled(720), ['saa', 'saaScore']),
   profile('aws-dva', 'DVA-C02', 65, 65, 130, scaled(720), ['dva', 'dvaTransition'], {
