@@ -37,7 +37,7 @@ test('every built-in bank remains loadable with legacy placeholder compatibility
       count++;
     }
   }
-  assert.equal(count, 28);
+  assert.equal(count, 29);
 });
 
 test('DP-800 preserves the imported question sequence and all four answer formats', () => {

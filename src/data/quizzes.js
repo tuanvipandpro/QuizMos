@@ -190,6 +190,15 @@ export const quizzes = [
     code: 'DP-800',
   },
   {
+    id: 'ai-300',
+    name: 'Microsoft Machine Learning Operations Engineer Associate (AI-300)',
+    file: 'quiz/Azure/AI-300.json',
+    category: 'Microsoft',
+    difficulty: 'Associate',
+    totalQuestions: 170,
+    code: 'AI-300',
+  },
+  {
     id: 'aws-saa',
     name: 'Solutions Architect Associate (SAA-C03)',
     file: 'quiz/AWS/AWS_SAA.json',

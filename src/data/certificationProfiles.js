@@ -39,6 +39,10 @@ export const CERTIFICATION_SOURCES = Object.freeze({
   microsoftScore: 'https://learn.microsoft.com/certifications/exam-scoring-reports',
   microsoftFormat:
     'https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience',
+  ai300:
+    'https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/',
+  ai300Score:
+    'https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300',
   saa: 'https://aws.amazon.com/certification/certified-solutions-architect-associate/',
   saaScore:
     'https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html',
@@ -178,6 +182,11 @@ export const certificationProfiles = Object.freeze([
     formats: null,
     revision: '2026-11-26',
     reviewedAt: '2026-11-26',
+  }),
+  profile('ai-300', 'AI-300', null, null, 120, scaled(700, 1), ['ai300', 'ai300Score'], {
+    formats: null,
+    revision: '2026-12-07',
+    reviewedAt: '2026-12-07',
   }),
   profile('aws-saa', 'SAA-C03', 65, 65, 130, scaled(720), ['saa', 'saaScore']),
   profile('aws-dva', 'DVA-C02', 65, 65, 130, scaled(720), ['dva', 'dvaTransition'], {
