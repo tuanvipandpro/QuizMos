@@ -172,6 +172,15 @@ export const quizzes = [
     code: 'AI-103',
   },
   {
+    id: 'ai-500',
+    name: 'Microsoft Multi-Agent AI Solutions Expert (AI-500)',
+    file: 'quiz/Azure/AI-500.json',
+    category: 'Microsoft',
+    difficulty: 'Expert',
+    totalQuestions: 98,
+    code: 'AI-500',
+  },
+  {
     id: 'dp-800',
     name: 'Microsoft SQL AI Developer Associate (DP-800)',
     file: 'quiz/Azure/DP-800.json',
