@@ -1,0 +1,577 @@
+{
+  "30": {
+    "fingerprint": "448:a49ff14e",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company has 50 AWS accounts that are"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The company wants to use AWS Transit Gateway"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which combination of steps will meet these requirements?"
+      }
+    ]
+  },
+  "65": {
+    "fingerprint": "639:b192cfb2",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A startup company hosts a fleet of Amazon"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The company’s existing architecture includes the following:"
+      },
+      {
+        "kind": "list",
+        "start": "• A VPC with private and public",
+        "items": [
+          "• A VPC with private and public",
+          "• Site-to-Site VPN for connectivity with the",
+          "• EC2 security groups with direct SSH"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "The company needs to increase security controls"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which strategy should a solutions architect use?"
+      }
+    ]
+  },
+  "86": {
+    "fingerprint": "403:99f00832",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company plans to refactor a monolithic application"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The CI/CD pipeline needs to be upgraded"
+      },
+      {
+        "kind": "list",
+        "start": "• It should allow changes to be",
+        "items": ["• It should allow changes to be", "• It should be able to roll"]
+      },
+      {
+        "kind": "prompt",
+        "start": "Which design will meet these requirements?"
+      }
+    ]
+  },
+  "114": {
+    "fingerprint": "816:785d7294",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company has an on-premises monitoring solution using"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The company wants to create a hybrid solution"
+      },
+      {
+        "kind": "list",
+        "start": "• Managed AWS services to minimize operational",
+        "items": [
+          "• Managed AWS services to minimize operational",
+          "• A buffer that automatically scales to",
+          "• A visualization tool to create dashboards",
+          "• Support for semi-structured JSON data and"
+        ]
+      },
+      {
+        "kind": "prompt",
+        "start": "Which combination of components will enable"
+      }
+    ]
+  },
+  "131": {
+    "fingerprint": "1158:bd7ddf9c",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company uses AWS Organizations for a multi-account"
+      },
+      {
+        "kind": "paragraph",
+        "start": "In an AWS application account"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The application team has stored"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A solutions architect needs to implement"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which solution will meet these requirements?"
+      }
+    ]
+  },
+  "135": {
+    "fingerprint": "562:89734b8b",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company is creating a sequel for a"
+      },
+      {
+        "kind": "paragraph",
+        "start": "Currently, the game consists of"
+      },
+      {
+        "kind": "list",
+        "start": "• Amazon S3 bucket that stores game",
+        "items": [
+          "• Amazon S3 bucket that stores game",
+          "• Amazon DynamoDB table that stores player"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "A solutions architect needs to design"
+      },
+      {
+        "kind": "prompt",
+        "start": "What should the solutions architect do"
+      }
+    ]
+  },
+  "136": {
+    "fingerprint": "449:0b9f3317",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company has an on-premises website application that"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The company needs to migrate the entire application"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which solution will meet these requirements?"
+      }
+    ]
+  },
+  "137": {
+    "fingerprint": "1071:2b587f94",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A digital marketing company has multiple AWS accounts"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A solutions architect has created an IAM role"
+      },
+      {
+        "kind": "paragraph",
+        "start": "However, when users from the Strategy account"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The solutions architect must ensure"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which combination of steps should the solutions architect take"
+      }
+    ]
+  },
+  "145": {
+    "fingerprint": "1319:9b89f467",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "An international delivery company hosts a delivery management"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The driver’s handheld device uploads"
+      },
+      {
+        "kind": "paragraph",
+        "start": "As the company expands"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A solutions architect needs to design"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which solution will meet these requirements?"
+      }
+    ]
+  },
+  "169": {
+    "fingerprint": "696:32bd2c65",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company is running a critical stateful web"
+      },
+      {
+        "kind": "paragraph",
+        "start": "A solutions architect must recommend"
+      },
+      {
+        "kind": "list",
+        "start": "• Application tier: RPO of 2 minutes.",
+        "items": ["• Application tier: RPO of 2 minutes.", "• Database tier: RPO of 5 minutes."]
+      },
+      {
+        "kind": "paragraph",
+        "start": "The company does not want to make significant changes"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which solution will meet these requirements?"
+      }
+    ]
+  },
+  "217": {
+    "fingerprint": "471:b568ae1f",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company uses a load balancer to distribute"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The company is concerned about security"
+      },
+      {
+        "kind": "list",
+        "start": "• Inbound requests must be filtered for",
+        "items": [
+          "• Inbound requests must be filtered for",
+          "• Rejected requests must be sent to",
+          "• All resources should be highly available."
+        ]
+      },
+      {
+        "kind": "prompt",
+        "start": "Which solution meets these requirements?"
+      }
+    ]
+  },
+  "238": {
+    "fingerprint": "793:97d57fe6",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company recently started hosting new application workloads"
+      },
+      {
+        "kind": "paragraph",
+        "start": "To meet regulatory and business requirements"
+      },
+      {
+        "kind": "list",
+        "start": "• Backups must be retained based on",
+        "items": [
+          "• Backups must be retained based on",
+          "• Backups must be replicated to at",
+          "• The backup solution must provide a",
+          "• The backup solution must send immediate"
+        ]
+      },
+      {
+        "kind": "prompt",
+        "start": "Which combination of steps will meet these requirements"
+      }
+    ]
+  },
+  "239": {
+    "fingerprint": "638:a1916af4",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company is developing a gene reporting device"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The data platform must meet the following requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "• Provide near-real-time analytics of the inbound",
+        "items": [
+          "• Provide near-real-time analytics of the inbound",
+          "• Ensure the data is flexible, parallel,",
+          "• Deliver results of processing to a"
+        ]
+      },
+      {
+        "kind": "prompt",
+        "start": "Which strategy should a solutions architect use"
+      }
+    ]
+  },
+  "240": {
+    "fingerprint": "495:f9ef7763",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A solutions architect needs to define a reference"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The reference architecture must meet the following requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "• High availability within an AWS Region",
+        "items": [
+          "• High availability within an AWS Region",
+          "• Able to fail over in 1",
+          "• Provide the most efficient solution while"
+        ]
+      },
+      {
+        "kind": "prompt",
+        "start": "Which combination of steps will meet these requirements"
+      }
+    ]
+  },
+  "264": {
+    "fingerprint": "1068:76c54c8d",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company has migrated a legacy application to"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The application needs to communicate with on-premises systems."
+      },
+      {
+        "kind": "paragraph",
+        "start": "A solutions architect needs to create a solution"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which solution will meet these requirements?"
+      }
+    ]
+  },
+  "360": {
+    "fingerprint": "974:0f6db40f",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A financial services company has an asset management"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The following user personas need to access"
+      },
+      {
+        "kind": "list",
+        "start": "• Administrator: Provisions the EMR cluster for",
+        "items": [
+          "• Administrator: Provisions the EMR cluster for",
+          "• Data engineer: Runs ETL scripts to",
+          "• Data analyst: Runs SQL and Hive"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "A solutions architect must ensure that all the user personas"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which solution will meet these requirements?"
+      }
+    ]
+  },
+  "386": {
+    "fingerprint": "609:259fc15e",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "An enterprise company is building an infrastructure services"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The company has the following requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "• Provide least privilege access to users",
+        "items": [
+          "• Provide least privilege access to users",
+          "• Use a central account to manage",
+          "• Provide the ability to distribute infrastructure",
+          "• Provide the ability to enforce tags"
+        ]
+      },
+      {
+        "kind": "prompt",
+        "start": "Which combination of actions using AWS services"
+      }
+    ]
+  },
+  "430": {
+    "fingerprint": "1035:59839f92",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company runs a highly available data collection"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The company wants to increase its global presence."
+      },
+      {
+        "kind": "paragraph",
+        "start": "During testing of the new setup"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which solution will improve this lag time"
+      }
+    ]
+  },
+  "441": {
+    "fingerprint": "668:98466286",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company has multiple lines of business (LOBs)"
+      },
+      {
+        "kind": "list",
+        "start": "• Produce a single AWS invoice for",
+        "items": [
+          "• Produce a single AWS invoice for",
+          "• The costs for each LOB account",
+          "• Provide the ability to restrict services",
+          "• Each LOB account should be delegated"
+        ]
+      },
+      {
+        "kind": "prompt",
+        "start": "Which combination of steps should the solutions architect take"
+      }
+    ]
+  },
+  "443": {
+    "fingerprint": "1058:b3f6c91b",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A flood monitoring agency has deployed more than"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The agency wants to increase overall application availability"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The agency wants a solution that optimizes"
+      },
+      {
+        "kind": "prompt",
+        "start": "What else should the solutions architect recommend"
+      }
+    ]
+  },
+  "471": {
+    "fingerprint": "1219:184dcd62",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company uses AWS Organizations. The company runs"
+      },
+      {
+        "kind": "paragraph",
+        "start": "During a recent incident"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The company wants to modernize the deployment"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which combination of steps should the solutions architect recommend"
+      }
+    ]
+  },
+  "493": {
+    "fingerprint": "970:3863f1d8",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company is using AWS CloudFormation as its"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The developers want to improve the existing deployment mechanism"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The developers have the following requirements:"
+      },
+      {
+        "kind": "list",
+        "start": "• Use AWS CodeCommit for source control.",
+        "items": [
+          "• Use AWS CodeCommit for source control.",
+          "• Automate unit testing and security scanning.",
+          "• Alert the developers when unit tests",
+          "• Turn application features on and off,",
+          "• Have the lead developer provide approval"
+        ]
+      },
+      {
+        "kind": "prompt",
+        "start": "Which solution will meet these requirements?"
+      }
+    ]
+  },
+  "505": {
+    "fingerprint": "814:e4aa2d16",
+    "blocks": [
+      {
+        "kind": "paragraph",
+        "start": "A company is migrating its on-premises IoT platform"
+      },
+      {
+        "kind": "paragraph",
+        "start": "The platform consists of the following components:"
+      },
+      {
+        "kind": "list",
+        "start": "• A MongoDB cluster as a data",
+        "items": [
+          "• A MongoDB cluster as a data",
+          "• An application that uses Message Queuing",
+          "• An application that runs jobs periodically",
+          "• A web application that runs on"
+        ]
+      },
+      {
+        "kind": "paragraph",
+        "start": "The company needs to migrate the platform"
+      },
+      {
+        "kind": "prompt",
+        "start": "Which combination of steps will meet these requirements"
+      }
+    ]
+  }
+}

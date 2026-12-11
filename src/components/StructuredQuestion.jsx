@@ -18,6 +18,7 @@ const { Text, Paragraph } = Typography;
 
 export default function StructuredQuestion({
   data,
+  presentation,
   selectedAnswer,
   onSelectAnswer,
   showFeedback,
@@ -69,6 +70,7 @@ export default function StructuredQuestion({
   return (
     <Card className="quiz-question-card structured-question">
       <QuestionPrompt
+        presentation={presentation}
         text={
           questionType(data) === 'dropdown'
             ? questionText(data).replace(/\n\s*Select\s*$/i, '')
