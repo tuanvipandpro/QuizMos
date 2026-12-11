@@ -176,6 +176,7 @@ export default function ArchivedExamReview({
           )}
           <Question
             data={{ ...question, imageUrl: '' }}
+            publicBankId={summary.source.kind === 'bank' ? summary.source.id : undefined}
             question={question.question}
             imageUrl=""
             options={question.options}

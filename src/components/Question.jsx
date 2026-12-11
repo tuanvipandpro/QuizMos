@@ -5,6 +5,7 @@ import StructuredQuestion from './StructuredQuestion';
 import QuestionImage from './QuestionImage';
 import QuestionPrompt from './QuestionPrompt';
 import { questionText } from '../utils/questionText';
+import { getQuestionPresentation } from '../data/questionPresentation';
 import { isStructuredQuestion } from '../utils/questionModel';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -12,6 +13,7 @@ const { Text } = Typography;
 
 export default function Question({
   data,
+  publicBankId,
   question,
   imageUrl,
   options,
@@ -25,10 +27,12 @@ export default function Question({
   sortOptions = true,
 }) {
   const { t } = useLanguage();
+  const presentation = getQuestionPresentation(publicBankId, data?.id, data?.question);
   if (data && isStructuredQuestion(data))
     return (
       <StructuredQuestion
         data={data}
+        presentation={presentation}
         selectedAnswer={selectedAnswer}
         onSelectAnswer={onSelectAnswer}
         showFeedback={showFeedback}
@@ -65,7 +69,7 @@ export default function Question({
   );
   return (
     <Card className="quiz-question-card">
-      <QuestionPrompt text={data ? questionText(data) : question} />
+      <QuestionPrompt text={data ? questionText(data) : question} presentation={presentation} />
       {imageUrl?.trim() && (
         <QuestionImage key={JSON.stringify([data?.id ?? question, imageUrl])} src={imageUrl} />
       )}

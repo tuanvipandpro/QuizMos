@@ -255,6 +255,26 @@
 .question-instruction {
   white-space: pre-line;
 }
+.question-presentation :is(ul, ol) {
+  margin: 0 0 0.75em;
+  padding-inline-start: 1.4em;
+}
+.question-presentation .question-authored-markers {
+  list-style: none;
+}
+.question-presentation li + li {
+  margin-top: 0.4em;
+}
+.question-presentation blockquote {
+  margin: 0 0 0.75em;
+  border-inline-start: 2px solid var(--app-border);
+  padding-inline-start: 0.75em;
+}
+.question-presentation pre {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .question-image {
   display: block;
   max-width: 100%;
